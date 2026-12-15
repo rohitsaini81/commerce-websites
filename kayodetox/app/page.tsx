@@ -9,6 +9,7 @@ import QualitySection from "./components/QualitySection";
 import ShopByConcern from "./components/ShopByConcern";
 import TopMarquee from "./components/TopMarquee";
 import TrustSection from "./components/TrustSection";
+import WellnessNeedsSection from "./components/WellnessNeedsSection";
 
 export default function Home() {
   return (
@@ -17,13 +18,14 @@ export default function Home() {
       <PromoBar />
       <Header />
       <main>
-        <Hero />
-        <ShopByConcern />
+        {/* <Hero /> */}
+        {/* <ShopByConcern /> */}
         <ExploreCollection />
         <QualitySection />
+        <WellnessNeedsSection />
         <CombosSection />
         <TrustSection />
-        <FounderSection />
+        {/* <FounderSection /> */}
       </main>
       <Footer />
     </div>

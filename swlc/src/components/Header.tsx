@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import logo from '../assets/logos/swlc-logo-cropped.jpg';
+import logo from '../assets/logos/swls-logo-cropped.jpg';
 
 interface HeaderProps {
   onBookClick: () => void;
@@ -28,11 +28,11 @@ export function Header({ onBookClick }: HeaderProps) {
         {/* Brand logo */}
         <a
           href="#top"
-          aria-label="SWLC home"
+          aria-label="SWLS home"
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
         >
-          <img src={logo} alt="SWLC Diagnostic" className="h-12 w-24 sm:h-16 sm:w-40 object-contain" />
-          <span className="sr-only">SWLC</span>
+          <img src={logo} alt="SWLS Diagnostic" className="h-12 w-24 sm:h-16 sm:w-40 object-contain" />
+          <span className="sr-only">SWLS</span>
         </a>
 
         {/* Zone 2: 5 clean single-line text links */}

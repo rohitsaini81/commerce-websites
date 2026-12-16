@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { FAQS, LAB_CENTERS, LAB_IMAGES } from '../data/swlcData';
+import { FAQS, LAB_CENTERS, LAB_IMAGES } from '../data/swlsData';
 import { ClinicImage } from './ClinicImage';
 
 export function QualityAndLocationsSection() {
@@ -21,7 +21,7 @@ export function QualityAndLocationsSection() {
                   Full-time MD Pathologist oversight on every specimen.
                 </h2>
                 <p className="text-base text-slate-600 leading-relaxed">
-                  SWLC is built as an end-to-end automated diagnostic facility—not
+                  SWLS is built as an end-to-end automated diagnostic facility—not
                   a third-party collection counter. Experienced medical laboratory
                   technologists and a full-time pathologist supervise calibration,
                   microscopy, and international quality assurance protocols around the clock.

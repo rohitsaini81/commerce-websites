@@ -160,8 +160,8 @@ export const HEALTH_PACKAGES: HealthPackage[] = [
     ],
   },
   {
-    id: 'swlc-1-profile',
-    name: 'SWLC 1.0 Profile',
+    id: 'swls-1-profile',
+    name: 'SWLS 1.0 Profile',
     category: 'wellness',
     price: 600,
     mrp: 1200,
@@ -330,7 +330,7 @@ export const LAB_CENTERS: LabCenter[] = [
     hours: 'Open 24×7 (All 365 Days)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: ['+91 9812227667', '+91 9812227667'],
-    email: 'swlc-diognosses@gmail.com',
+    email: 'swls-diognosses@gmail.com',
     highlights: [
       '24×7 Automated Biochemistry & Hematology',
       'Full-Time On-Site Pathologist Verification',
@@ -345,7 +345,7 @@ export const LAB_CENTERS: LabCenter[] = [
     hours: 'Open 24×7 (Emergency & Routine)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: ['+91 9812227667', '+91 9812227667'],
-    email: 'swlc-diognosses@gmail.com',
+    email: 'swls-diognosses@gmail.com',
     highlights: [
       'Direct Cold-Chain Sample Logistics',
       'Same-Day Routine & Fever Panel Reporting',
@@ -377,6 +377,6 @@ export const FAQS: FaqItem[] = [
     id: 'faq-4',
     question: 'Who reviews and signs off on my pathology report?',
     answer:
-      'Unlike collection-only franchises, SWLC employs a full-time resident pathologist on staff alongside trained medical laboratory technologists, ensuring every abnormal flag and microscopic slide is medically validated.',
+      'Unlike collection-only franchises, SWLS employs a full-time resident pathologist on staff alongside trained medical laboratory technologists, ensuring every abnormal flag and microscopic slide is medically validated.',
   },
 ];

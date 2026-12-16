@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { DIAGNOSTIC_DEPARTMENTS, LAB_IMAGES } from '../data/swlcData';
+import { DIAGNOSTIC_DEPARTMENTS, LAB_IMAGES } from '../data/swlsData';
 import { ClinicImage } from './ClinicImage';
 
 interface DepartmentsSectionProps {

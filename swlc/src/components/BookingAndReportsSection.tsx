@@ -7,7 +7,7 @@ import {
   PhoneCall,
   Search,
 } from 'lucide-react';
-import { HEALTH_PACKAGES } from '../data/swlcData';
+import { HEALTH_PACKAGES } from '../data/swlsData';
 
 interface BookingAndReportsSectionProps {
   selectedPackageId: string;
@@ -601,7 +601,7 @@ export function BookingAndReportsSection({
                 </a>
 
                 <a
-                  href="mailto:swlc-diognosses@gmail.com"
+                  href="mailto:swls-diognosses@gmail.com"
                   className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
                 >
                   <span className="flex items-center gap-2.5 text-slate-300">
@@ -609,7 +609,7 @@ export function BookingAndReportsSection({
                     Reports &amp; Corporate Desk
                   </span>
                   <span className="font-mono text-xs sm:text-sm text-white">
-                    swlc-diognosses@gmail.com
+                    swls-diognosses@gmail.com
                   </span>
                 </a>
 

@@ -10,7 +10,7 @@ import {
   HEALTH_PACKAGES,
   LAB_IMAGES,
   type HealthPackage,
-} from './data/swlcData';
+} from './data/swlsData';
 
 const PROOF_METRICS = [
   {
@@ -83,7 +83,7 @@ export default function App() {
                   </h1>
 
                   <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
-                    SWLC combines fully computerized diagnostic analyzers with
+                    SWLS combines fully computerized diagnostic analyzers with
                     a full-time resident pathologist to deliver accurate blood, urine, and
                     biopsy reports—available 24×7 with home sample collection from 8 AM to
                     8 PM.
@@ -137,7 +137,7 @@ export default function App() {
                 <div className="w-full min-h-[280px] sm:min-h-[360px] lg:h-full border border-slate-200 rounded-[2rem] overflow-hidden bg-slate-100 shadow-2xl shadow-blue-950/10">
                   <ClinicImage
                     src={LAB_IMAGES.heroLab}
-                    alt="SWLC automated biochemistry and hematology diagnostic facility"
+                    alt="SWLS automated biochemistry and hematology diagnostic facility"
                     className="w-full h-full"
                   />
                 </div>
@@ -208,7 +208,7 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
             <div className="md:col-span-5 space-y-3">
               <p className="font-display text-lg font-bold text-white">
-                SWLC
+                SWLS
               </p>
               <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
                 Automated 24×7 diagnostic and clinical pathology laboratory serving patients
@@ -251,13 +251,13 @@ export default function App() {
                 +91 9812227667 · +91 9812227667
               </p>
               <p className="font-mono text-xs text-slate-400">
-                swlc-diognosses@gmail.com
+                swls-diognosses@gmail.com
               </p>
             </div>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <p>© 2015–2026 SWLC. All rights reserved.</p>
+            <p>© 2015–2026 SWLS. All rights reserved.</p>
             <p>24×7 Automated Pathology · Home Collection 8:00 AM – 8:00 PM</p>
           </div>
         </div>

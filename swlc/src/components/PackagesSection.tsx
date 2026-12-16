@@ -4,7 +4,7 @@ import {
   HEALTH_PACKAGES,
   type HealthPackage,
   type PackageCategory,
-} from '../data/swlcData';
+} from '../data/swlsData';
 
 interface PackagesSectionProps {
   selectedPackageId: string;

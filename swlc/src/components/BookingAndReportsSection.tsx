@@ -55,7 +55,7 @@ export function BookingAndReportsSection({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [center, setCenter] = useState('Gurugram · Delhi-NCR');
+  const [center, setCenter] = useState('Karnal, Haryana');
   const [address, setAddress] = useState('');
   const [preferredDate, setPreferredDate] = useState('2026-12-14');
   const [preferredSlot, setPreferredSlot] = useState(TIME_SLOTS[0]);
@@ -174,7 +174,7 @@ export function BookingAndReportsSection({
               </h2>
               <p className="text-sm text-slate-600 mt-2">
                 Blood, urine, and stool samples collected safely at your doorstep or office
-                across Delhi-NCR &amp; Saharanpur.
+                across Karnal &amp; Panipat, Haryana.
               </p>
             </div>
 
@@ -313,11 +313,11 @@ export function BookingAndReportsSection({
                       onChange={(e) => setCenter(e.target.value)}
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-700"
                     >
-                      <option value="Gurugram · Delhi-NCR">
-                        Gurugram / Delhi-NCR (Sector 18 Hub)
+                      <option value="Karnal, Haryana">
+                        Karnal, Haryana
                       </option>
-                      <option value="Saharanpur Network">
-                        Saharanpur Operational Center
+                      <option value="Panipat, Haryana">
+                        Panipat, Haryana
                       </option>
                     </select>
                   </div>

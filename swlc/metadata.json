@@ -1,6 +1,6 @@
 {
   "name": "SWLC",
-  "description": "Automated 24x7 clinical pathology and diagnostic testing laboratory in Delhi-NCR and Saharanpur with home sample collection and rapid digital reports.",
+  "description": "Automated 24x7 clinical pathology and diagnostic testing laboratory serving Karnal and Panipat, Haryana, with home sample collection and rapid digital reports.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

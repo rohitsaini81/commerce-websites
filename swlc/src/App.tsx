@@ -16,7 +16,7 @@ const PROOF_METRICS = [
   {
     value: '24×7',
     label: 'Automated Lab Operations',
-    detail: 'Open all 365 days across Delhi-NCR & Saharanpur',
+    detail: 'Open all 365 days across Karnal & Panipat, Haryana',
   },
   {
     value: '8 AM – 8 PM',
@@ -73,7 +73,7 @@ export default function App() {
               <div className="lg:col-span-6 flex flex-col justify-between py-2">
                 <div>
                   <p className="text-xs font-mono uppercase tracking-wider text-blue-700 mb-4">
-                    Est. 2015 · 24×7 Automated Pathology · Delhi-NCR &amp; Saharanpur
+                    24×7 Automated Pathology · Karnal &amp; Panipat, Haryana
                   </p>
 
                   <h1 className="font-display text-[2.25rem] sm:text-[3rem] lg:text-[3.35rem] leading-[1.08] font-bold tracking-tight text-slate-950 text-balance mb-5">
@@ -193,8 +193,8 @@ export default function App() {
                 SWLC
               </p>
               <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-                Automated 24×7 diagnostic and clinical pathology laboratory established in
-                2015, serving patients and physicians across Delhi-NCR and Saharanpur.
+                Automated 24×7 diagnostic and clinical pathology laboratory serving patients
+                and physicians across Karnal and Panipat, Haryana.
               </p>
             </div>
 
@@ -225,10 +225,9 @@ export default function App() {
             </div>
 
             <div className="md:col-span-4 space-y-2 text-sm text-slate-400">
-              <p className="font-semibold text-white mb-3">Central Lab Address</p>
+              <p className="font-semibold text-white mb-3">Service Locations</p>
               <p className="leading-relaxed">
-                Plot No. 67, Noble Enclave, Sector 18, Palam Vihar Extension, Gurugram,
-                Delhi-NCR
+                Karnal and Panipat, Haryana
               </p>
               <p className="font-mono tabular-nums text-slate-300 pt-1">
                 +91 7017000831 · +91 84103 43411

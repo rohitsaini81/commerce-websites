@@ -47,7 +47,7 @@ const reportRegistry: ReportRecord[] = [
     phoneMasked: '+91 98***44019',
     panelName: 'Complete Health Package (84 Parameters)',
     collectedAt: 'Today · 08:25 AM',
-    center: 'Gurugram Sector 18 Lab',
+    center: 'Karnal, Haryana',
     status: 'Verified & Ready',
     verifiedBy: 'Dr. R. Malhotra, MD (Pathology)',
     findings: [
@@ -65,7 +65,7 @@ const reportRegistry: ReportRecord[] = [
     phoneMasked: '+91 98***20311',
     panelName: 'Complete Diabetes Package',
     collectedAt: 'Today · 09:40 AM',
-    center: 'Saharanpur Diagnostic Wing',
+    center: 'Panipat, Haryana',
     status: 'Verified & Ready',
     verifiedBy: 'Dr. R. Malhotra, MD (Pathology)',
     findings: [
@@ -86,7 +86,7 @@ async function createServer() {
     const body = req.body ?? {};
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const phoneRaw = typeof body.phone === 'string' ? body.phone.replace(/\D/g, '') : '';
-    const center = typeof body.center === 'string' ? body.center.trim() : 'Gurugram · Delhi-NCR';
+    const center = typeof body.center === 'string' ? body.center.trim() : 'Karnal, Haryana';
     const address = typeof body.address === 'string' ? body.address.trim() : '';
     const packageId = typeof body.packageId === 'string' ? body.packageId : 'complete-health-package';
     const packageName =

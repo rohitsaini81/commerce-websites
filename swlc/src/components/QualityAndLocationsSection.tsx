@@ -94,7 +94,7 @@ export function QualityAndLocationsSection() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-mono uppercase tracking-wider text-blue-700 mb-3">
-              Laboratory Network · Delhi-NCR &amp; Uttar Pradesh
+              Laboratory Network · Karnal &amp; Panipat, Haryana
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 text-balance">
               Visit our 24×7 processing hubs or schedule a home collection.

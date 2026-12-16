@@ -323,11 +323,10 @@ export const DIAGNOSTIC_DEPARTMENTS: DiagnosticDepartment[] = [
 
 export const LAB_CENTERS: LabCenter[] = [
   {
-    id: 'delhi-ncr',
-    region: 'Delhi-NCR Central Processing Lab',
-    title: 'Gurugram · Palam Vihar Extension',
-    address:
-      'Plot No. 67, Noble Enclave, Sector 18, Palam Vihar Extension, Gurugram, Haryana 122015',
+    id: 'karnal',
+    region: 'Karnal Diagnostic Center',
+    title: 'Karnal, Haryana',
+    address: 'Karnal, Haryana',
     hours: 'Open 24×7 (All 365 Days)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: ['+91 7017000831', '+91 84103 43411'],
@@ -339,11 +338,10 @@ export const LAB_CENTERS: LabCenter[] = [
     ],
   },
   {
-    id: 'saharanpur',
-    region: 'Regional Diagnostic Center',
-    title: 'Saharanpur Operational Network',
-    address:
-      'SWLC Regional Diagnostic Wing, Saharanpur, Uttar Pradesh',
+    id: 'panipat',
+    region: 'Panipat Diagnostic Center',
+    title: 'Panipat, Haryana',
+    address: 'Panipat, Haryana',
     hours: 'Open 24×7 (Emergency & Routine)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: ['+91 7017000831', '+91 84103 43411'],

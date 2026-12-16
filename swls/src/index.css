@@ -57,3 +57,53 @@
   }
   .metric-card:hover, button:active { transform: none; }
 }
+
+/* Both additional themes share a continuous canvas and consistent surfaces. */
+[data-theme="unified"] {
+  --site-canvas: #f3f7fc;
+  --site-card: #fff;
+  --site-border: #dce6f2;
+}
+[data-theme="soft-dark"] {
+  color-scheme: dark;
+  --site-canvas: #263344;
+  --site-card: #314155;
+  --site-border: #4a5d73;
+  --color-blue-50: #364e6b;
+  --color-blue-100: #405b7c;
+  --color-blue-200: #557497;
+}
+[data-theme="unified"], [data-theme="soft-dark"] {
+  background: var(--site-canvas);
+}
+:is([data-theme="unified"], [data-theme="soft-dark"]) :is(main, main section, footer) {
+  background: var(--site-canvas);
+}
+:is([data-theme="unified"], [data-theme="soft-dark"]) main section {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+:is([data-theme="unified"], [data-theme="soft-dark"]) header,
+:is([data-theme="unified"], [data-theme="soft-dark"]) main :is(article, .metric-card, .rounded-xl.border, .border.rounded-xl) {
+  background-color: var(--site-card);
+  border-color: var(--site-border);
+}
+[data-theme="soft-dark"] :is(.bg-white, .bg-white\/80, .bg-white\/95, .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/60, .bg-slate-100, .bg-slate-200\/70) {
+  background-color: var(--site-card);
+}
+[data-theme="soft-dark"] :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-blue-950, .text-blue-900) { color: #f1f5f9; }
+[data-theme="soft-dark"] :is(.text-slate-700, .text-slate-600) { color: #d0dce9; }
+[data-theme="soft-dark"] :is(.text-slate-500, .text-slate-400) { color: #afc0d3; }
+[data-theme="soft-dark"] :is(.text-blue-700, .text-teal-700, .text-teal-800) { color: #a8ccff; }
+[data-theme="soft-dark"] :is(.bg-teal-50, .bg-teal-100) { background-color: #304f58; }
+[data-theme="soft-dark"] :is(.border-slate-100, .border-slate-200, .border-teal-200) { border-color: var(--site-border); }
+[data-theme="soft-dark"] .divide-slate-200 > :not(:last-child) { border-color: var(--site-border); }
+[data-theme="soft-dark"] :is(.hover\:bg-white, .hover\:bg-slate-50):hover { background-color: #3c5068; }
+[data-theme="soft-dark"] :is(.hover\:text-slate-950, .hover\:text-blue-700):hover { color: #c9dfff; }
+/* Keep the original logo colors readable in the muted dark palette. */
+[data-theme="soft-dark"] img[alt="SWLS DIAGNOSTIC"] {
+  background: #e7edf5;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+[data-theme="soft-dark"] ::selection { background: #557cab; color: #fff; }

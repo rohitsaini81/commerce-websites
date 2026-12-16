@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   onBookClick: () => void;
+  theme: 'original' | 'unified' | 'soft-dark';
+  onThemeChange: (theme: 'original' | 'unified' | 'soft-dark') => void;
 }
 
 const NAV_LINKS = [
@@ -13,7 +15,25 @@ const NAV_LINKS = [
   { href: '#locations', label: 'Locations' },
 ];
 
-export function Header({ onBookClick }: HeaderProps) {
+export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
+  const [themeOpen, setThemeOpen] = useState(false);
+  const themeRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!themeOpen) return;
+    const outside = (event: PointerEvent) => {
+      if (!themeRef.current?.contains(event.target as Node)) setThemeOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setThemeOpen(false); triggerRef.current?.focus(); }
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [themeOpen]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleMobileAction = () => {
@@ -24,14 +44,30 @@ export function Header({ onBookClick }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
-        {/* Compact text wordmark keeps navigation clear; the full logo lives in the hero. */}
-        <a
-          href="#top"
-          aria-label="SWLS DIAGNOSTIC home"
-          className="inline-flex flex-col whitespace-nowrap shrink-0 leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
-        >
-          <span className="font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900">SWLS DIAGNOSTIC</span>
-        </a>
+        <div ref={themeRef} className="relative shrink-0" onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setThemeOpen(false);
+        }}>
+          <button ref={triggerRef} type="button" aria-label="SWLS DIAGNOSTIC — choose theme" aria-expanded={themeOpen} aria-controls="theme-options" onClick={() => setThemeOpen((open) => !open)} className="font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer">
+            SWLS DIAGNOSTIC
+          </button>
+          {themeOpen && (
+            <div id="theme-options" role="group" aria-label="Website theme" className="absolute left-0 top-full mt-4 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+              <p className="px-3 py-2 text-xs text-slate-500">Choose theme</p>
+              {([
+                { value: 'unified', label: 'Unified Blue', detail: 'Default' },
+                { value: 'soft-dark', label: 'Soft Dark', detail: 'Muted slate & blue' },
+                { value: 'original', label: 'Original', detail: 'Classic website' },
+              ] as const).map((option) => (
+                <button key={option.value} type="button" aria-pressed={theme === option.value} onClick={() => {
+                  onThemeChange(option.value); setThemeOpen(false); triggerRef.current?.focus();
+                }} className={`block w-full rounded-lg px-3 py-2.5 text-left cursor-pointer ${theme === option.value ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'}`}>
+                  <span className="block text-sm font-semibold">{option.label}</span>
+                  <span className="block text-xs opacity-75 mt-0.5">{option.detail}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Zone 2: 5 clean single-line text links */}
         <nav

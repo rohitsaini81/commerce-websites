@@ -7,7 +7,7 @@ import {
   PhoneCall,
   Search,
 } from 'lucide-react';
-import { HEALTH_PACKAGES } from '../data/encoreData';
+import { HEALTH_PACKAGES } from '../data/swlcData';
 
 interface BookingAndReportsSectionProps {
   selectedPackageId: string;
@@ -121,7 +121,7 @@ export function BookingAndReportsSection({
         setReceipt(data.booking);
       }
     } catch {
-      setBookingError('Network error while contacting scheduling desk. Please call +91 7017000831.');
+      setBookingError('Network error while contacting scheduling desk. Please call +91 9812227667.');
     } finally {
       setIsSubmitting(false);
     }
@@ -575,7 +575,7 @@ export function BookingAndReportsSection({
 
               <div className="space-y-3 text-sm">
                 <a
-                  href="tel:+917017000831"
+                  href="tel:+919812227667"
                   className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
                 >
                   <span className="flex items-center gap-2.5 text-slate-300">
@@ -583,12 +583,12 @@ export function BookingAndReportsSection({
                     Primary Helpline / WhatsApp
                   </span>
                   <span className="font-mono tabular-nums font-medium text-white">
-                    +91 7017000831
+                    +91 9812227667
                   </span>
                 </a>
 
                 <a
-                  href="tel:+918410343411"
+                  href="tel:+919812227667"
                   className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
                 >
                   <span className="flex items-center gap-2.5 text-slate-300">
@@ -596,12 +596,12 @@ export function BookingAndReportsSection({
                     Diagnostic Desk
                   </span>
                   <span className="font-mono tabular-nums font-medium text-white">
-                    +91 84103 43411
+                    +91 9812227667
                   </span>
                 </a>
 
                 <a
-                  href="mailto:contact@encorepathlabs.com"
+                  href="mailto:swlc-diognosses@gmail.com"
                   className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
                 >
                   <span className="flex items-center gap-2.5 text-slate-300">
@@ -609,7 +609,7 @@ export function BookingAndReportsSection({
                     Reports &amp; Corporate Desk
                   </span>
                   <span className="font-mono text-xs sm:text-sm text-white">
-                    contact@encorepathlabs.com
+                    swlc-diognosses@gmail.com
                   </span>
                 </a>
 

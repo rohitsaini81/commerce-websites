@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { FAQS, LAB_CENTERS, LAB_IMAGES } from '../data/encoreData';
+import { FAQS, LAB_CENTERS, LAB_IMAGES } from '../data/swlcData';
 import { ClinicImage } from './ClinicImage';
 
 export function QualityAndLocationsSection() {

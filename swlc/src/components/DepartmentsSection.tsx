@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { DIAGNOSTIC_DEPARTMENTS, LAB_IMAGES } from '../data/encoreData';
+import { DIAGNOSTIC_DEPARTMENTS, LAB_IMAGES } from '../data/swlcData';
 import { ClinicImage } from './ClinicImage';
 
 interface DepartmentsSectionProps {
@@ -44,7 +44,7 @@ export function DepartmentsSection({ onBookDepartment }: DepartmentsSectionProps
                   aria-pressed={isSelected}
                   className={`w-full text-left px-6 py-5 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-700 ${
                     isSelected
-                      ? 'bg-white text-slate-950'
+                      ? 'bg-blue-50 text-slate-950 shadow-[inset_3px_0_0_#1d4ed8]'
                       : 'bg-slate-50/60 hover:bg-white text-slate-700'
                   }`}
                 >
@@ -83,7 +83,7 @@ export function DepartmentsSection({ onBookDepartment }: DepartmentsSectionProps
               />
             </div>
 
-            <div className="p-6 flex-1 flex flex-col justify-between gap-6">
+            <div key={activeDept.id} className="animate-enter p-6 flex-1 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500 font-mono mb-2">
                   <span>Division {activeDept.index}</span>

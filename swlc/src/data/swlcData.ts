@@ -160,8 +160,8 @@ export const HEALTH_PACKAGES: HealthPackage[] = [
     ],
   },
   {
-    id: 'encorepathlab-1-profile',
-    name: 'Encorepathlab 1.0 Profile',
+    id: 'swlc-1-profile',
+    name: 'SWLC 1.0 Profile',
     category: 'wellness',
     price: 600,
     mrp: 1200,
@@ -329,8 +329,8 @@ export const LAB_CENTERS: LabCenter[] = [
     address: 'Karnal, Haryana',
     hours: 'Open 24×7 (All 365 Days)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
-    phones: ['+91 7017000831', '+91 84103 43411'],
-    email: 'contact@encorepathlabs.com',
+    phones: ['+91 9812227667', '+91 9812227667'],
+    email: 'swlc-diognosses@gmail.com',
     highlights: [
       '24×7 Automated Biochemistry & Hematology',
       'Full-Time On-Site Pathologist Verification',
@@ -344,8 +344,8 @@ export const LAB_CENTERS: LabCenter[] = [
     address: 'Panipat, Haryana',
     hours: 'Open 24×7 (Emergency & Routine)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
-    phones: ['+91 7017000831', '+91 84103 43411'],
-    email: 'encorepathlabs@gmail.com',
+    phones: ['+91 9812227667', '+91 9812227667'],
+    email: 'swlc-diognosses@gmail.com',
     highlights: [
       'Direct Cold-Chain Sample Logistics',
       'Same-Day Routine & Fever Panel Reporting',

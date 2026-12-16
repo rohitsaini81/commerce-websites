@@ -4,7 +4,7 @@ import {
   HEALTH_PACKAGES,
   type HealthPackage,
   type PackageCategory,
-} from '../data/encoreData';
+} from '../data/swlcData';
 
 interface PackagesSectionProps {
   selectedPackageId: string;
@@ -106,7 +106,7 @@ export function PackagesSection({
           </div>
         </div>
 
-        {/* Packages Grid */}
+        {/* Comparison cards: keep price, included tests, and the booking action together. */}
         {filteredPackages.length === 0 ? (
           <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
             <p className="font-display text-lg font-semibold text-slate-900 mb-1">
@@ -139,9 +139,9 @@ export function PackagesSection({
               return (
                 <article
                   key={pkg.id}
-                  className={`flex flex-col justify-between rounded-xl border p-6 transition-colors duration-150 ${
+                  className={`flex flex-col justify-between rounded-2xl border p-6 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/5 ${
                     isSelected
-                      ? 'bg-white border-blue-700'
+                      ? 'bg-white border-blue-700 shadow-lg shadow-blue-950/5 ring-1 ring-blue-700'
                       : 'bg-white border-slate-200 hover:border-slate-300'
                   }`}
                 >

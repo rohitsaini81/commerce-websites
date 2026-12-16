@@ -23,22 +23,22 @@ export function Header({ onBookClick }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4 sm:gap-8">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
         {/* Brand logo */}
         <a
           href="#top"
           aria-label="SWLC home"
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
         >
-          <img src={logo} alt="SWLC Diagnostic" className="h-16 w-40 sm:w-48 object-contain" />
+          <img src={logo} alt="SWLC Diagnostic" className="h-12 w-24 sm:h-16 sm:w-40 object-contain" />
           <span className="sr-only">SWLC</span>
         </a>
 
         {/* Zone 2: 5 clean single-line text links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -66,7 +66,7 @@ export function Header({ onBookClick }: HeaderProps) {
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -75,7 +75,7 @@ export function Header({ onBookClick }: HeaderProps) {
 
       {/* Collapsible mobile drawer */}
       {mobileMenuOpen ? (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+        <div className="animate-enter lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

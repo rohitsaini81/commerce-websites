@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { ArrowRight, PhoneCall, ShieldCheck } from 'lucide-react';
 import { Header } from './components/Header';
 import { ClinicImage } from './components/ClinicImage';
 import { DepartmentsSection } from './components/DepartmentsSection';
@@ -10,7 +10,7 @@ import {
   HEALTH_PACKAGES,
   LAB_IMAGES,
   type HealthPackage,
-} from './data/encoreData';
+} from './data/swlcData';
 
 const PROOF_METRICS = [
   {
@@ -44,7 +44,7 @@ export default function App() {
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
@@ -62,22 +62,24 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4">Skip to content</a>
       <Header onBookClick={() => scrollToSection('booking')} />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Hero Section */}
-        <section className="pt-10 pb-14 sm:pt-14 sm:pb-16 bg-slate-50">
+        <section className="relative overflow-hidden pt-12 pb-14 sm:pt-20 sm:pb-20 bg-[radial-gradient(ellipse_at_top_right,_#ccfbf1_0%,_#eff6ff_35%,_#f8fafc_70%)]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               {/* Left Hero Content */}
-              <div className="lg:col-span-6 flex flex-col justify-between py-2">
+              <div className="animate-enter lg:col-span-6 flex flex-col justify-between py-2">
                 <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-blue-700 mb-4">
+                  <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-2 text-[10px] sm:text-xs font-semibold tracking-wide text-teal-800 mb-6">
+                    <span className="h-2 w-2 rounded-full bg-teal-500 motion-safe:animate-pulse" aria-hidden="true" />
                     24×7 Automated Pathology · Karnal &amp; Panipat, Haryana
                   </p>
 
-                  <h1 className="font-display text-[2.25rem] sm:text-[3rem] lg:text-[3.35rem] leading-[1.08] font-bold tracking-tight text-slate-950 text-balance mb-5">
-                    Precision diagnostics and rapid pathology, around the clock.
+                  <h1 className="font-display text-[2.25rem] sm:text-[3rem] lg:text-[3.8rem] leading-[1.08] font-bold tracking-tight text-slate-950 text-balance mb-5">
+                    Clarity for your health.<br /><span className="text-blue-700">Care around the clock.</span>
                   </h1>
 
                   <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
@@ -110,17 +112,17 @@ export default function App() {
 
                   <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600">
                     <a
-                      href="tel:+917017000831"
+                      href="tel:+919812227667"
                       className="inline-flex items-center gap-1.5 font-mono tabular-nums font-medium text-slate-900 hover:text-blue-700 transition-colors"
                     >
                       <PhoneCall className="w-3.5 h-3.5 text-blue-700" />
-                      +91 7017000831
+                      +91 9812227667
                     </a>
                     <span aria-hidden="true" className="text-slate-300">
                       /
                     </span>
                     <span className="font-mono tabular-nums text-slate-700">
-                      +91 84103 43411
+                      +91 9812227667
                     </span>
                     <span aria-hidden="true" className="text-slate-300">
                       ·
@@ -130,14 +132,18 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Hero Laboratory Photography */}
-              <div className="lg:col-span-6 flex">
-                <div className="w-full min-h-[280px] sm:min-h-[360px] lg:h-full border border-slate-200 rounded-xl overflow-hidden bg-slate-100">
+              {/* Hero image: show the facility and make service availability easy to scan. */}
+              <div className="animate-enter-delayed lg:col-span-6 relative flex">
+                <div className="w-full min-h-[280px] sm:min-h-[360px] lg:h-full border border-slate-200 rounded-[2rem] overflow-hidden bg-slate-100 shadow-2xl shadow-blue-950/10">
                   <ClinicImage
                     src={LAB_IMAGES.heroLab}
                     alt="SWLC automated biochemistry and hematology diagnostic facility"
                     className="w-full h-full"
                   />
+                </div>
+                <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-lg backdrop-blur-md">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><ShieldCheck className="h-6 w-6" /></span>
+                  <div><p className="text-sm font-bold text-slate-900">Expert care. Every sample.</p><p className="mt-1 text-xs text-slate-500">Reports verified by our resident MD Pathologist</p></div>
                 </div>
               </div>
             </div>
@@ -147,7 +153,7 @@ export default function App() {
               {PROOF_METRICS.map((item) => (
                 <div
                   key={item.label}
-                  className="bg-white border border-slate-200 rounded-xl p-5"
+                  className="metric-card bg-white/80 border border-white rounded-2xl p-6 shadow-sm backdrop-blur-sm"
                 >
                   <p className="font-mono text-2xl font-bold tabular-nums text-slate-950 mb-1">
                     {item.value}
@@ -164,7 +170,19 @@ export default function App() {
           </div>
         </section>
 
-        {/* Specialized Departments Bento */}
+        {/* Patient journey: explain the home collection process before showing services. */}
+        <section aria-labelledby="journey-heading" className="border-y border-slate-200/70 bg-white py-10">
+          <div className="mx-auto grid max-w-[1200px] gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:items-center">
+            <div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-teal-700">Care made simple</p><h2 id="journey-heading" className="text-2xl font-bold tracking-tight">Your health, on your terms.</h2></div>
+            {[
+              ['01', 'Choose your tests', 'Explore packages or request a specific test.'],
+              ['02', 'We come to you', 'Schedule home collection, 8 AM to 8 PM.'],
+              ['03', 'Access your reports', 'Receive your verified digital results.'],
+            ].map(([number, title, description]) => <div key={number} className="flex items-start gap-4"><span className="rounded-xl bg-blue-50 px-3 py-2 font-mono text-sm font-semibold text-blue-700">{number}</span><div><h3 className="text-sm font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-500">{description}</p></div></div>)}
+          </div>
+        </section>
+
+        {/* Services: let patients explore divisions and prefill a relevant booking. */}
         <DepartmentsSection onBookDepartment={handleBookDepartment} />
 
         {/* Health Packages & Pricing */}
@@ -230,10 +248,10 @@ export default function App() {
                 Karnal and Panipat, Haryana
               </p>
               <p className="font-mono tabular-nums text-slate-300 pt-1">
-                +91 7017000831 · +91 84103 43411
+                +91 9812227667 · +91 9812227667
               </p>
               <p className="font-mono text-xs text-slate-400">
-                contact@encorepathlabs.com
+                swlc-diognosses@gmail.com
               </p>
             </div>
           </div>

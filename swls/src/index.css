@@ -57,3 +57,57 @@
   }
   .metric-card:hover, button:active { transform: none; }
 }
+
+/* Unified Blue keeps the page on one continuous canvas with white card surfaces.
+   All overrides are scoped so Original retains its existing appearance. */
+[data-theme="unified"] {
+  --color-teal-50: #eff6ff;
+  --color-teal-100: #dbeafe;
+  --color-teal-200: #bfdbfe;
+  --color-teal-400: #60a5fa;
+  --color-teal-500: #3b82f6;
+  --color-teal-700: #1d4ed8;
+  --color-teal-800: #1e40af;
+  background: #f3f7fc;
+}
+
+[data-theme="unified"] main,
+[data-theme="unified"] main section,
+[data-theme="unified"] footer {
+  background: #f3f7fc;
+}
+
+[data-theme="unified"] main section {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+[data-theme="unified"] header {
+  background: #fffffff2;
+  border-color: #dce6f2;
+}
+
+[data-theme="unified"] main :is(article, .metric-card),
+[data-theme="unified"] main .rounded-xl.border,
+[data-theme="unified"] main .border.rounded-xl {
+  background-color: #fff;
+  border-color: #dce6f2;
+}
+
+[data-theme="unified"] .metric-card {
+  box-shadow: 0 4px 20px #1e3a5f05;
+}
+
+[data-theme="unified"] main :is(button, a).bg-slate-900 {
+  background-color: #1d4ed8;
+}
+
+[data-theme="unified"] main :is(button, a).bg-slate-900:hover {
+  background-color: #1e40af;
+}
+
+[data-theme="unified"] footer {
+  border-color: #dce6f2;
+}
+
+

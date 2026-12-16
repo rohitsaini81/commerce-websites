@@ -323,13 +323,13 @@ export const DIAGNOSTIC_DEPARTMENTS: DiagnosticDepartment[] = [
 
 export const LAB_CENTERS: LabCenter[] = [
   {
-    id: 'karnal',
-    region: 'Karnal Diagnostic Center',
-    title: 'Karnal, Haryana',
-    address: 'Karnal, Haryana',
+    id: 'chandigarh',
+    region: 'Chandigarh Diagnostic Center',
+    title: 'Chandigarh',
+    address: '1st Floor, SCO-142, Sector 24-D, Chandigarh',
     hours: 'Open 24×7 (All 365 Days)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
-    phones: ['+91 9812227667', '+91 9812227667'],
+    phones: ['+91 9034447667'],
     email: 'swls-diognosses@gmail.com',
     highlights: [
       '24×7 Automated Biochemistry & Hematology',
@@ -338,13 +338,28 @@ export const LAB_CENTERS: LabCenter[] = [
     ],
   },
   {
-    id: 'panipat',
-    region: 'Panipat Diagnostic Center',
-    title: 'Panipat, Haryana',
-    address: 'Panipat, Haryana',
+    id: 'gwalior',
+    region: 'Gwalior Diagnostic Center',
+    title: 'Gwalior, Madhya Pradesh',
+    address: 'Old Bus Stand, Amkho, Lashkar, Gwalior (M.P.)',
     hours: 'Open 24×7 (Emergency & Routine)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
-    phones: ['+91 9812227667', '+91 9812227667'],
+    phones: [],
+    email: 'swls-diognosses@gmail.com',
+    highlights: [
+      'Direct Cold-Chain Sample Logistics',
+      'Same-Day Routine & Fever Panel Reporting',
+      'Walk-In Phlebotomy & Corporate Checkups',
+    ],
+  },
+  {
+    id: 'rithala',
+    region: 'Rithala Diagnostic Center',
+    title: 'Rithala, Delhi',
+    address: '461 Rithala, near SBI Bank, Delhi 110085',
+    hours: 'Open 24×7 (Emergency & Routine)',
+    homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
+    phones: [],
     email: 'swls-diognosses@gmail.com',
     highlights: [
       'Direct Cold-Chain Sample Logistics',
@@ -359,7 +374,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-1',
     question: 'What are the hours for laboratory walk-ins and home sample collection?',
     answer:
-      'Our diagnostic laboratory operates 24 hours a day, 7 days a week for sample processing and walk-in urgent testing. Scheduled home and office sample collection runs daily between 8:00 AM and 8:00 PM.',
+      'Our diagnostic centers in Chandigarh, Gwalior, and Delhi operate 24 hours a day, 7 days a week for sample processing and walk-in urgent testing. Scheduled home and office sample collection runs daily between 8:00 AM and 8:00 PM.',
   },
   {
     id: 'faq-2',

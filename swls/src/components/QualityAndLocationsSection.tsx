@@ -94,7 +94,7 @@ export function QualityAndLocationsSection() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-mono uppercase tracking-wider text-blue-700 mb-3">
-              Laboratory Network · Karnal &amp; Panipat, Haryana
+              Laboratory Network · Chandigarh, Gwalior &amp; Delhi
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 text-balance">
               Visit our 24×7 processing hubs or schedule a home collection.
@@ -132,10 +132,12 @@ export function QualityAndLocationsSection() {
                 </div>
 
                 <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-sm">
-                  <div className="flex items-center gap-2 font-mono tabular-nums text-slate-900">
-                    <Phone className="w-4 h-4 text-blue-700" />
-                    <span>{center.phones[0]}</span>
-                  </div>
+                  {center.phones[0] && (
+                    <div className="flex items-center gap-2 font-mono tabular-nums text-slate-900">
+                      <Phone className="w-4 h-4 text-blue-700" />
+                      <span>{center.phones[0]}</span>
+                    </div>
+                  )}
                   <a
                     href={`mailto:${center.email}`}
                     className="text-xs font-mono text-blue-700 hover:underline"

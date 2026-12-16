@@ -343,7 +343,7 @@ export const LAB_CENTERS: LabCenter[] = [
     region: 'Regional Diagnostic Center',
     title: 'Saharanpur Operational Network',
     address:
-      'Encore Path Lab Regional Diagnostic Wing, Saharanpur, Uttar Pradesh',
+      'SWLC Regional Diagnostic Wing, Saharanpur, Uttar Pradesh',
     hours: 'Open 24×7 (Emergency & Routine)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: ['+91 7017000831', '+91 84103 43411'],
@@ -379,6 +379,6 @@ export const FAQS: FaqItem[] = [
     id: 'faq-4',
     question: 'Who reviews and signs off on my pathology report?',
     answer:
-      'Unlike collection-only franchises, Encore Path Lab employs a full-time resident pathologist on staff alongside trained medical laboratory technologists, ensuring every abnormal flag and microscopic slide is medically validated.',
+      'Unlike collection-only franchises, SWLC employs a full-time resident pathologist on staff alongside trained medical laboratory technologists, ensuring every abnormal flag and microscopic slide is medically validated.',
   },
 ];

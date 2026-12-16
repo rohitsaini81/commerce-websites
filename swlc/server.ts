@@ -230,7 +230,7 @@ async function createServer() {
   });
 
   app.listen(port, '0.0.0.0', () => {
-    console.log(`Encore Path Lab SSR server listening on http://0.0.0.0:${port}`);
+    console.log(`SWLC SSR server listening on http://0.0.0.0:${port}`);
   });
 }
 

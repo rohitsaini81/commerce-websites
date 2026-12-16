@@ -81,7 +81,7 @@ export default function App() {
                   </h1>
 
                   <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
-                    Encore Path Lab combines fully computerized diagnostic analyzers with
+                    SWLC combines fully computerized diagnostic analyzers with
                     a full-time resident pathologist to deliver accurate blood, urine, and
                     biopsy reports—available 24×7 with home sample collection from 8 AM to
                     8 PM.
@@ -135,7 +135,7 @@ export default function App() {
                 <div className="w-full min-h-[280px] sm:min-h-[360px] lg:h-full border border-slate-200 rounded-xl overflow-hidden bg-slate-100">
                   <ClinicImage
                     src={LAB_IMAGES.heroLab}
-                    alt="Encore Path Lab automated biochemistry and hematology diagnostic facility"
+                    alt="SWLC automated biochemistry and hematology diagnostic facility"
                     className="w-full h-full"
                   />
                 </div>
@@ -190,7 +190,7 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
             <div className="md:col-span-5 space-y-3">
               <p className="font-display text-lg font-bold text-white">
-                Encore Path Lab
+                SWLC
               </p>
               <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
                 Automated 24×7 diagnostic and clinical pathology laboratory established in
@@ -240,7 +240,7 @@ export default function App() {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <p>© 2015–2026 Encore Path Lab. All rights reserved.</p>
+            <p>© 2015–2026 SWLC. All rights reserved.</p>
             <p>24×7 Automated Pathology · Home Collection 8:00 AM – 8:00 PM</p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import logo from '../assets/logos/swlc-logo-cropped.jpg';
 
 interface HeaderProps {
   onBookClick: () => void;
@@ -23,13 +24,15 @@ export function Header({ onBookClick }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element brand wordmark */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4 sm:gap-8">
+        {/* Brand logo */}
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+          aria-label="SWLC home"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
         >
-          Encore Path Lab
+          <img src={logo} alt="SWLC Diagnostic" className="h-16 w-40 sm:w-48 object-contain" />
+          <span className="sr-only">SWLC</span>
         </a>
 
         {/* Zone 2: 5 clean single-line text links */}

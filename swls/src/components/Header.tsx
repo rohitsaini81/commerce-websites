@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
@@ -16,6 +16,29 @@ const NAV_LINKS = [
 ];
 
 export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const themeMenuRef = useRef<HTMLDivElement>(null);
+  const themeTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!themeMenuRef.current?.contains(event.target as Node)) setThemeMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setThemeMenuOpen(false);
+        themeTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [themeMenuOpen]);
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleMobileAction = () => {
@@ -26,14 +49,48 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
-        {/* Compact text wordmark keeps navigation clear; the full logo lives in the hero. */}
-        <a
-          href="#top"
-          aria-label="SWLS DIAGNOSTIC home"
-          className="inline-flex flex-col whitespace-nowrap shrink-0 leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+        <div
+          ref={themeMenuRef}
+          className="relative shrink-0"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setThemeMenuOpen(false);
+          }}
         >
-          <span className="font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900">SWLS DIAGNOSTIC</span>
-        </a>
+          <button
+            ref={themeTriggerRef}
+            type="button"
+            aria-label="SWLS DIAGNOSTIC — choose website theme"
+            aria-expanded={themeMenuOpen}
+            aria-controls="theme-options"
+            onClick={() => setThemeMenuOpen((open) => !open)}
+            className="inline-flex whitespace-nowrap leading-tight cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+          >
+            <span className="font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900">SWLS DIAGNOSTIC</span>
+          </button>
+          {themeMenuOpen && (
+            <div id="theme-options" role="group" aria-label="Website theme" className="absolute left-0 top-full mt-4 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+              <p className="px-3 py-2 text-xs font-medium text-slate-500">Choose theme</p>
+              {([
+                { value: 'original', label: 'Original' },
+                { value: 'unified', label: 'Unified Blue' },
+              ] as const).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={theme === option.value}
+                  onClick={() => {
+                    onThemeChange(option.value);
+                    setThemeMenuOpen(false);
+                    themeTriggerRef.current?.focus();
+                  }}
+                  className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium cursor-pointer ${theme === option.value ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'}`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Zone 2: 5 clean single-line text links */}
         <nav
@@ -70,21 +127,6 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-        </div>
-      </div>
-
-      <div className="border-t border-slate-100">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2 flex items-center justify-end gap-3">
-          <label htmlFor="site-theme" className="text-xs font-medium text-slate-500">Website theme</label>
-          <select
-            id="site-theme"
-            value={theme}
-            onChange={(event) => onThemeChange(event.target.value === 'unified' ? 'unified' : 'original')}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 cursor-pointer"
-          >
-            <option value="original">Original</option>
-            <option value="unified">Unified Blue</option>
-          </select>
         </div>
       </div>
 

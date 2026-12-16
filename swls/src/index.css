@@ -110,5 +110,4 @@
   border-color: #dce6f2;
 }
 
-/* Allow anchored sections to clear both navigation and the theme selector. */
-section[id] { scroll-margin-top: 9rem; }
+

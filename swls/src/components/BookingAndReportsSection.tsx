@@ -565,57 +565,57 @@ export function BookingAndReportsSection({
             </div>
 
             {/* Direct 24x7 Lab Contact Card */}
-            <div className="border border-slate-200 rounded-xl p-6 sm:p-7 bg-slate-950 text-slate-100">
-              <p className="text-xs font-mono uppercase tracking-wider text-teal-400 mb-2">
+            <div className="border border-slate-200 rounded-xl p-6 sm:p-7 bg-blue-50/60 text-slate-700">
+              <p className="text-xs font-mono uppercase tracking-wider text-blue-700 mb-2">
                 24×7 Direct Laboratory Desk
               </p>
-              <h3 className="font-display text-xl font-bold text-white mb-4">
+              <h3 className="font-display text-xl font-bold text-slate-950 mb-4">
                 Need urgent testing or home pickup?
               </h3>
 
               <div className="space-y-3 text-sm">
                 <a
                   href="tel:+919812227667"
-                  className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
+                  className="flex items-center justify-between py-2.5 border-b border-blue-100 hover:text-blue-700 transition-colors"
                 >
-                  <span className="flex items-center gap-2.5 text-slate-300">
-                    <PhoneCall className="w-4 h-4 text-teal-400" />
+                  <span className="flex items-center gap-2.5 text-slate-600">
+                    <PhoneCall className="w-4 h-4 text-blue-700" />
                     Primary Helpline / WhatsApp
                   </span>
-                  <span className="font-mono tabular-nums font-medium text-white">
+                  <span className="font-mono tabular-nums font-medium text-slate-950">
                     +91 9812227667
                   </span>
                 </a>
 
                 <a
                   href="tel:+919812227667"
-                  className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
+                  className="flex items-center justify-between py-2.5 border-b border-blue-100 hover:text-blue-700 transition-colors"
                 >
-                  <span className="flex items-center gap-2.5 text-slate-300">
-                    <PhoneCall className="w-4 h-4 text-teal-400" />
+                  <span className="flex items-center gap-2.5 text-slate-600">
+                    <PhoneCall className="w-4 h-4 text-blue-700" />
                     Diagnostic Desk
                   </span>
-                  <span className="font-mono tabular-nums font-medium text-white">
+                  <span className="font-mono tabular-nums font-medium text-slate-950">
                     +91 9812227667
                   </span>
                 </a>
 
                 <a
                   href="mailto:swlsdiagnostics@gmail.com"
-                  className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
+                  className="flex items-center justify-between py-2.5 border-b border-blue-100 hover:text-blue-700 transition-colors"
                 >
-                  <span className="flex items-center gap-2.5 text-slate-300">
-                    <Mail className="w-4 h-4 text-teal-400" />
+                  <span className="flex items-center gap-2.5 text-slate-600">
+                    <Mail className="w-4 h-4 text-blue-700" />
                     Reports &amp; Corporate Desk
                   </span>
-                  <span className="font-mono text-xs sm:text-sm text-white">
+                  <span className="font-mono text-xs sm:text-sm text-slate-950">
                     swlsdiagnostics@gmail.com
                   </span>
                 </a>
 
-                <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
+                <div className="flex items-center justify-between pt-1 text-xs text-slate-500">
                   <span className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-slate-400" />
+                    <Clock className="w-4 h-4 text-slate-500" />
                     Lab Processing
                   </span>
                   <span className="font-mono">24 Hours · 365 Days</span>

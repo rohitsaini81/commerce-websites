@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import logo from '../assets/logos/swls-logo-cropped.jpg';
 
 interface HeaderProps {
   onBookClick: () => void;
@@ -25,14 +24,13 @@ export function Header({ onBookClick }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
-        {/* Brand logo */}
+        {/* Compact text wordmark keeps navigation clear; the full logo lives in the hero. */}
         <a
           href="#top"
-          aria-label="SWLS home"
-          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+          aria-label="SWLS DIAGNOSTIC home"
+          className="inline-flex flex-col whitespace-nowrap shrink-0 leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
         >
-          <img src={logo} alt="SWLS Diagnostic" className="h-12 w-24 sm:h-16 sm:w-40 object-contain" />
-          <span className="sr-only">SWLS</span>
+          <span className="font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900">SWLS DIAGNOSTIC</span>
         </a>
 
         {/* Zone 2: 5 clean single-line text links */}

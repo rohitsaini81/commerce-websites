@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, PhoneCall, ShieldCheck } from 'lucide-react';
+import logo from './assets/logos/swls-logo.png';
 import { Header } from './components/Header';
 import { ClinicImage } from './components/ClinicImage';
 import { DepartmentsSection } from './components/DepartmentsSection';
@@ -16,7 +17,7 @@ const PROOF_METRICS = [
   {
     value: '24×7',
     label: 'Automated Lab Operations',
-    detail: 'Open all 365 days across Karnal & Panipat, Haryana',
+    detail: 'Open all 365 days across Chandigarh, Gwalior & Delhi',
   },
   {
     value: '8 AM – 8 PM',
@@ -73,9 +74,12 @@ export default function App() {
               {/* Left Hero Content */}
               <div className="animate-enter lg:col-span-6 flex flex-col justify-between py-2">
                 <div>
+                  <a href="#top" aria-label="SWLS DIAGNOSTIC home" className="inline-flex mb-5 sm:mb-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
+                    <img src={logo} alt="SWLS DIAGNOSTIC" className="w-64 sm:w-80 lg:w-[22rem] h-auto max-h-32 object-contain object-left" />
+                  </a>
                   <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-2 text-[10px] sm:text-xs font-semibold tracking-wide text-teal-800 mb-6">
                     <span className="h-2 w-2 rounded-full bg-teal-500 motion-safe:animate-pulse" aria-hidden="true" />
-                    24×7 Automated Pathology · Karnal &amp; Panipat, Haryana
+                    24×7 Automated Pathology · Chandigarh, Gwalior &amp; Delhi
                   </p>
 
                   <h1 className="font-display text-[2.25rem] sm:text-[3rem] lg:text-[3.8rem] leading-[1.08] font-bold tracking-tight text-slate-950 text-balance mb-5">
@@ -83,7 +87,7 @@ export default function App() {
                   </h1>
 
                   <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
-                    SWLS combines fully computerized diagnostic analyzers with
+                    SWLS DIAGNOSTIC combines fully computerized diagnostic analyzers with
                     a full-time resident pathologist to deliver accurate blood, urine, and
                     biopsy reports—available 24×7 with home sample collection from 8 AM to
                     8 PM.
@@ -137,7 +141,7 @@ export default function App() {
                 <div className="w-full min-h-[280px] sm:min-h-[360px] lg:h-full border border-slate-200 rounded-[2rem] overflow-hidden bg-slate-100 shadow-2xl shadow-blue-950/10">
                   <ClinicImage
                     src={LAB_IMAGES.heroLab}
-                    alt="SWLS automated biochemistry and hematology diagnostic facility"
+                    alt="SWLS DIAGNOSTIC automated biochemistry and hematology diagnostic facility"
                     className="w-full h-full"
                   />
                 </div>
@@ -207,12 +211,12 @@ export default function App() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
             <div className="md:col-span-5 space-y-3">
-              <p className="font-display text-lg font-bold text-white">
-                SWLS
-              </p>
+              <a href="#top" aria-label="SWLS DIAGNOSTIC home" className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <img src={logo} alt="SWLS DIAGNOSTIC" className="w-64 sm:w-72 h-auto object-contain" />
+              </a>
               <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
                 Automated 24×7 diagnostic and clinical pathology laboratory serving patients
-                and physicians across Karnal and Panipat, Haryana.
+                and physicians across Chandigarh, Gwalior, and Delhi.
               </p>
             </div>
 
@@ -245,7 +249,7 @@ export default function App() {
             <div className="md:col-span-4 space-y-2 text-sm text-slate-400">
               <p className="font-semibold text-white mb-3">Service Locations</p>
               <p className="leading-relaxed">
-                Karnal and Panipat, Haryana
+                Chandigarh, Gwalior, and Delhi
               </p>
               <p className="font-mono tabular-nums text-slate-300 pt-1">
                 +91 9812227667 · +91 9812227667
@@ -257,7 +261,7 @@ export default function App() {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <p>© 2015–2026 SWLS. All rights reserved.</p>
+            <p>© 2015–2026 SWLS DIAGNOSTIC. All rights reserved.</p>
             <p>24×7 Automated Pathology · Home Collection 8:00 AM – 8:00 PM</p>
           </div>
         </div>

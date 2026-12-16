@@ -161,7 +161,7 @@ export const HEALTH_PACKAGES: HealthPackage[] = [
   },
   {
     id: 'swls-1-profile',
-    name: 'SWLS 1.0 Profile',
+    name: 'SWLS DIAGNOSTIC 1.0 Profile',
     category: 'wellness',
     price: 600,
     mrp: 1200,
@@ -392,6 +392,6 @@ export const FAQS: FaqItem[] = [
     id: 'faq-4',
     question: 'Who reviews and signs off on my pathology report?',
     answer:
-      'Unlike collection-only franchises, SWLS employs a full-time resident pathologist on staff alongside trained medical laboratory technologists, ensuring every abnormal flag and microscopic slide is medically validated.',
+      'Unlike collection-only franchises, SWLS DIAGNOSTIC employs a full-time resident pathologist on staff alongside trained medical laboratory technologists, ensuring every abnormal flag and microscopic slide is medically validated.',
   },
 ];

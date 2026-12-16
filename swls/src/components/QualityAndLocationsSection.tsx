@@ -21,7 +21,7 @@ export function QualityAndLocationsSection() {
                   Full-time MD Pathologist oversight on every specimen.
                 </h2>
                 <p className="text-base text-slate-600 leading-relaxed">
-                  SWLS is built as an end-to-end automated diagnostic facility—not
+                  SWLS DIAGNOSTIC is built as an end-to-end automated diagnostic facility—not
                   a third-party collection counter. Experienced medical laboratory
                   technologists and a full-time pathologist supervise calibration,
                   microscopy, and international quality assurance protocols around the clock.

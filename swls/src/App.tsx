@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, PhoneCall, ShieldCheck } from 'lucide-react';
 import logo from './assets/logos/swls-logo.png';
 import { Header } from './components/Header';
@@ -37,6 +37,25 @@ const PROOF_METRICS = [
 ];
 
 export default function App() {
+  const [theme, setTheme] = useState<'original' | 'unified'>('original');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('swls-theme');
+      if (saved === 'original' || saved === 'unified') setTheme(saved);
+    } catch {
+      // The theme switch still works when browser storage is unavailable.
+    }
+  }, []);
+
+  const changeTheme = (next: 'original' | 'unified') => {
+    setTheme(next);
+    try {
+      localStorage.setItem('swls-theme', next);
+    } catch {
+      // Keep the selected theme for this visit.
+    }
+  };
   const [selectedPackageId, setSelectedPackageId] = useState<string>(
     HEALTH_PACKAGES[0].id
   );
@@ -62,9 +81,9 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div data-theme={theme} id="top" className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4">Skip to content</a>
-      <Header onBookClick={() => scrollToSection('booking')} />
+      <Header onBookClick={() => scrollToSection('booking')} theme={theme} onThemeChange={changeTheme} />
 
       <main id="main-content" className="flex-1">
         {/* Hero Section */}

@@ -3,6 +3,8 @@ import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   onBookClick: () => void;
+  theme: 'original' | 'unified';
+  onThemeChange: (theme: 'original' | 'unified') => void;
 }
 
 const NAV_LINKS = [
@@ -13,7 +15,7 @@ const NAV_LINKS = [
   { href: '#locations', label: 'Locations' },
 ];
 
-export function Header({ onBookClick }: HeaderProps) {
+export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleMobileAction = () => {
@@ -68,6 +70,21 @@ export function Header({ onBookClick }: HeaderProps) {
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
+        </div>
+      </div>
+
+      <div className="border-t border-slate-100">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2 flex items-center justify-end gap-3">
+          <label htmlFor="site-theme" className="text-xs font-medium text-slate-500">Website theme</label>
+          <select
+            id="site-theme"
+            value={theme}
+            onChange={(event) => onThemeChange(event.target.value === 'unified' ? 'unified' : 'original')}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 cursor-pointer"
+          >
+            <option value="original">Original</option>
+            <option value="unified">Unified Blue</option>
+          </select>
         </div>
       </div>
 

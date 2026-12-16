@@ -601,7 +601,7 @@ export function BookingAndReportsSection({
                 </a>
 
                 <a
-                  href="mailto:swls-diognosses@gmail.com"
+                  href="mailto:swlsdiagnostics@gmail.com"
                   className="flex items-center justify-between py-2.5 border-b border-slate-800 hover:text-teal-300 transition-colors"
                 >
                   <span className="flex items-center gap-2.5 text-slate-300">
@@ -609,7 +609,7 @@ export function BookingAndReportsSection({
                     Reports &amp; Corporate Desk
                   </span>
                   <span className="font-mono text-xs sm:text-sm text-white">
-                    swls-diognosses@gmail.com
+                    swlsdiagnostics@gmail.com
                   </span>
                 </a>
 

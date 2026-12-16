@@ -207,60 +207,60 @@ export default function App() {
       </main>
 
       {/* Quiet Footer */}
-      <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+      <footer className="bg-slate-100 text-slate-700 border-t border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-200">
             <div className="md:col-span-5 space-y-3">
-              <a href="#top" aria-label="SWLS DIAGNOSTIC home" className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <a href="#top" aria-label="SWLS DIAGNOSTIC home" className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
                 <img src={logo} alt="SWLS DIAGNOSTIC" className="w-64 sm:w-72 h-auto object-contain" />
               </a>
-              <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+              <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
                 Automated 24×7 diagnostic and clinical pathology laboratory serving patients
                 and physicians across Chandigarh, Gwalior, and Delhi.
               </p>
             </div>
 
             <div className="md:col-span-3 space-y-2 text-sm">
-              <p className="font-semibold text-white mb-3">Quick Links</p>
-              <ul className="space-y-2 text-slate-400">
+              <p className="font-semibold text-blue-950 mb-3">Quick Links</p>
+              <ul className="space-y-2 text-slate-600">
                 <li>
-                  <a href="#departments" className="hover:text-white transition-colors">
+                  <a href="#departments" className="hover:text-blue-700 transition-colors">
                     Departments
                   </a>
                 </li>
                 <li>
-                  <a href="#packages" className="hover:text-white transition-colors">
+                  <a href="#packages" className="hover:text-blue-700 transition-colors">
                     Health Packages
                   </a>
                 </li>
                 <li>
-                  <a href="#booking" className="hover:text-white transition-colors">
+                  <a href="#booking" className="hover:text-blue-700 transition-colors">
                     Home Sample Collection
                   </a>
                 </li>
                 <li>
-                  <a href="#locations" className="hover:text-white transition-colors">
+                  <a href="#locations" className="hover:text-blue-700 transition-colors">
                     Lab Centers &amp; FAQs
                   </a>
                 </li>
               </ul>
             </div>
 
-            <div className="md:col-span-4 space-y-2 text-sm text-slate-400">
-              <p className="font-semibold text-white mb-3">Service Locations</p>
+            <div className="md:col-span-4 space-y-2 text-sm text-slate-600">
+              <p className="font-semibold text-blue-950 mb-3">Service Locations</p>
               <p className="leading-relaxed">
                 Chandigarh, Gwalior, and Delhi
               </p>
-              <p className="font-mono tabular-nums text-slate-300 pt-1">
+              <p className="font-mono tabular-nums text-slate-700 pt-1">
                 +91 9812227667 · +91 9812227667
               </p>
-              <p className="font-mono text-xs text-slate-400">
-                swls-diognosses@gmail.com
-              </p>
+              <a href="mailto:swlsdiagnostics@gmail.com" className="inline-block font-mono text-xs text-slate-600 hover:text-blue-700 transition-colors">
+                swlsdiagnostics@gmail.com
+              </a>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
             <p>© 2015–2026 SWLS DIAGNOSTIC. All rights reserved.</p>
             <p>24×7 Automated Pathology · Home Collection 8:00 AM – 8:00 PM</p>
           </div>

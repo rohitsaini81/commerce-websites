@@ -330,7 +330,7 @@ export const LAB_CENTERS: LabCenter[] = [
     hours: 'Open 24×7 (All 365 Days)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: ['+91 9034447667'],
-    email: 'swls-diognosses@gmail.com',
+    email: 'swlsdiagnostics@gmail.com',
     highlights: [
       '24×7 Automated Biochemistry & Hematology',
       'Full-Time On-Site Pathologist Verification',
@@ -345,7 +345,7 @@ export const LAB_CENTERS: LabCenter[] = [
     hours: 'Open 24×7 (Emergency & Routine)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: [],
-    email: 'swls-diognosses@gmail.com',
+    email: 'swlsdiagnostics@gmail.com',
     highlights: [
       'Direct Cold-Chain Sample Logistics',
       'Same-Day Routine & Fever Panel Reporting',
@@ -360,7 +360,7 @@ export const LAB_CENTERS: LabCenter[] = [
     hours: 'Open 24×7 (Emergency & Routine)',
     homePickupHours: 'Home & Office Pickup: 8:00 AM – 8:00 PM',
     phones: [],
-    email: 'swls-diognosses@gmail.com',
+    email: 'swlsdiagnostics@gmail.com',
     highlights: [
       'Direct Cold-Chain Sample Logistics',
       'Same-Day Routine & Fever Panel Reporting',

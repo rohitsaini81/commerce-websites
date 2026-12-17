@@ -24,10 +24,24 @@ export function PackagesSection({
 }: PackagesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<PackageCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedCardId, setExpandedCardId] = useState<string | null>(
-    'complete-health-package'
-  );
+  const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
+  const [hintCycle, setHintCycle] = useState(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const testListRefs = useRef<Map<string, HTMLUListElement>>(new Map());
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setHintCycle((cycle) => cycle + 1);
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!expandedCardId) return;
@@ -65,7 +79,7 @@ export function PackagesSection({
   };
 
   return (
-    <section id="packages" className="py-20 bg-slate-50">
+    <section ref={sectionRef} id="packages" className="py-20 bg-slate-50">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
@@ -145,9 +159,16 @@ export function PackagesSection({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {filteredPackages.map((pkg) => {
+            {filteredPackages.map((pkg, cardIndex) => {
               const isSelected = selectedPackageId === pkg.id;
               const isExpanded = expandedCardId === pkg.id;
+              const hintIndex = filteredPackages
+                .slice(0, cardIndex)
+                .filter(
+                  (candidate) =>
+                    candidate.includedTests.length > 4 &&
+                    candidate.id !== expandedCardId
+                ).length;
               const savingsPct = Math.round(((pkg.mrp - pkg.price) / pkg.mrp) * 100);
               return (
                 <article
@@ -223,9 +244,13 @@ export function PackagesSection({
 
                       {pkg.includedTests.length > 4 ? (
                         <button
+                          key={`${pkg.id}-${hintCycle}`}
                           type="button"
                           onClick={() => toggleExpand(pkg.id)}
-                          className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-950 cursor-pointer"
+                          style={{ animationDelay: `${1200 + hintIndex * 200}ms` }}
+                          className={`mt-3 inline-flex items-center gap-1 rounded px-1 py-0.5 text-xs font-medium text-slate-600 hover:text-slate-950 cursor-pointer ${
+                            isExpanded ? '' : 'animate-panel-hint'
+                          }`}
                         >
                           {isExpanded ? (
                             <>

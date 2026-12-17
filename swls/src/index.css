@@ -45,8 +45,13 @@
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes panel-hint {
+  0%, 100% { background-color: transparent; color: #475569; box-shadow: 0 0 0 0 transparent; }
+  25%, 65% { background-color: #ccfbf1; color: #0f766e; box-shadow: 0 0 0 4px #ccfbf155; }
+}
 @utility animate-enter { animation: enter 650ms ease-out both; }
 @utility animate-enter-delayed { animation: enter 800ms 100ms ease-out both; }
+@utility animate-panel-hint { animation: panel-hint 2s ease-in-out 600ms 1; }
 .metric-card { transition: transform 250ms ease, box-shadow 250ms ease; }
 .metric-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px #0f172a0a; }
 @media (prefers-reduced-motion: reduce) {

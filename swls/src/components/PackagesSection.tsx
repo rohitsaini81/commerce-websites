@@ -149,10 +149,6 @@ export function PackagesSection({
               const isSelected = selectedPackageId === pkg.id;
               const isExpanded = expandedCardId === pkg.id;
               const savingsPct = Math.round(((pkg.mrp - pkg.price) / pkg.mrp) * 100);
-              const visibleTests = isExpanded
-                ? pkg.includedTests
-                : pkg.includedTests.slice(0, 4);
-
               return (
                 <article
                   key={pkg.id}
@@ -205,10 +201,17 @@ export function PackagesSection({
                           if (element) testListRefs.current.set(pkg.id, element);
                           else testListRefs.current.delete(pkg.id);
                         }}
-                        className="space-y-1.5 text-sm text-slate-700 lg:h-28 lg:overflow-y-auto lg:pr-2"
+                        className={`space-y-1.5 text-sm text-slate-700 overflow-hidden transition-[max-height] duration-300 ease-in-out lg:h-28 lg:max-h-none lg:overflow-y-auto lg:pr-2 ${
+                          isExpanded ? 'max-h-[40rem]' : 'max-h-32'
+                        }`}
                       >
-                        {visibleTests.map((test) => (
-                          <li key={test} className="flex items-start gap-2">
+                        {pkg.includedTests.map((test, index) => (
+                          <li
+                            key={test}
+                            className={`flex items-start gap-2 ${
+                              !isExpanded && index >= 4 ? 'lg:hidden' : ''
+                            }`}
+                          >
                             <Check
                               className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"
                               strokeWidth={2}

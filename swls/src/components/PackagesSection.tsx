@@ -47,7 +47,9 @@ export function PackagesSection({
     if (!expandedCardId) return;
 
     const testList = testListRefs.current.get(expandedCardId);
-    testList?.scrollTo({ top: testList.scrollHeight, behavior: 'smooth' });
+    if (!testList || window.matchMedia('(max-width: 1023px)').matches) return;
+
+    testList.scrollTo({ top: testList.scrollHeight, behavior: 'smooth' });
   }, [expandedCardId]);
 
   const filteredPackages = useMemo(() => {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, Search } from 'lucide-react';
 import {
   HEALTH_PACKAGES,
@@ -27,6 +27,14 @@ export function PackagesSection({
   const [expandedCardId, setExpandedCardId] = useState<string | null>(
     'complete-health-package'
   );
+  const testListRefs = useRef<Map<string, HTMLUListElement>>(new Map());
+
+  useEffect(() => {
+    if (!expandedCardId) return;
+
+    const testList = testListRefs.current.get(expandedCardId);
+    testList?.scrollTo({ top: testList.scrollHeight, behavior: 'smooth' });
+  }, [expandedCardId]);
 
   const filteredPackages = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -44,7 +52,16 @@ export function PackagesSection({
   }, [activeCategory, searchQuery]);
 
   const toggleExpand = (id: string) => {
-    setExpandedCardId((prev) => (prev === id ? null : id));
+    if (expandedCardId === id) {
+      const testList = testListRefs.current.get(id);
+      testList?.scrollTo({ top: 0, behavior: 'smooth' });
+      window.setTimeout(() => {
+        setExpandedCardId((current) => (current === id ? null : current));
+      }, 250);
+      return;
+    }
+
+    setExpandedCardId(id);
   };
 
   return (
@@ -183,7 +200,13 @@ export function PackagesSection({
                       <p className="text-xs font-medium text-slate-500 mb-2.5">
                         Key Included Tests
                       </p>
-                      <ul className="space-y-1.5 text-sm text-slate-700">
+                      <ul
+                        ref={(element) => {
+                          if (element) testListRefs.current.set(pkg.id, element);
+                          else testListRefs.current.delete(pkg.id);
+                        }}
+                        className="space-y-1.5 text-sm text-slate-700 lg:h-28 lg:overflow-y-auto lg:pr-2"
+                      >
                         {visibleTests.map((test) => (
                           <li key={test} className="flex items-start gap-2">
                             <Check

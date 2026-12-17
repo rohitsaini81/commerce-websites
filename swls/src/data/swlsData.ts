@@ -211,9 +211,11 @@ export const HEALTH_PACKAGES: HealthPackage[] = [
       'Rapid acute febrile illness workup identifying vector-borne, enteric, and urinary causes of persistent fever.',
     includedTests: [
       'Complete Blood Count (Platelet Focus)',
-      'Dengue NS1 Antigen & IgM/IgG',
+      'Dengue Fever Panel (NS1 Antigen & IgM/IgG)',
       'Malaria Antigen (Pf / Pv)',
       'Typhidot IgM',
+      'Widal Test',
+      'C-Reactive Protein (CRP), Quantitative',
       'Urine Routine & Microscopy',
     ],
   },

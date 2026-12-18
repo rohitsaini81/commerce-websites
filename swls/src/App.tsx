@@ -37,14 +37,22 @@ const PROOF_METRICS = [
 ];
 
 export default function App() {
-  const [theme, setTheme] = useState<'original' | 'unified' | 'soft-dark'>('unified');
+  const [theme, setTheme] = useState<'original' | 'unified' | 'soft-dark' | 'blue-logo'>('blue-logo');
   useEffect(() => {
     try {
+      const blueLogoDefaultApplied = localStorage.getItem('swls-blue-logo-default-applied');
+      if (blueLogoDefaultApplied !== 'true') {
+        localStorage.setItem('swls-theme', 'blue-logo');
+        localStorage.setItem('swls-blue-logo-default-applied', 'true');
+        setTheme('blue-logo');
+        return;
+      }
+
       const saved = localStorage.getItem('swls-theme');
-      if (saved === 'original' || saved === 'unified' || saved === 'soft-dark') setTheme(saved);
+      if (saved === 'original' || saved === 'unified' || saved === 'soft-dark' || saved === 'blue-logo') setTheme(saved);
     } catch { /* Storage may be unavailable. */ }
   }, []);
-  const changeTheme = (next: 'original' | 'unified' | 'soft-dark') => {
+  const changeTheme = (next: 'original' | 'unified' | 'soft-dark' | 'blue-logo') => {
     setTheme(next);
     try { localStorage.setItem('swls-theme', next); } catch { /* Keep choice for this visit. */ }
   };
@@ -79,7 +87,7 @@ export default function App() {
 
       <main id="main-content" className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden pt-12 pb-14 sm:pt-20 sm:pb-20 bg-[radial-gradient(ellipse_at_top_right,_#ccfbf1_0%,_#eff6ff_35%,_#f8fafc_70%)]">
+        <section className="brand-theme-hero relative overflow-hidden pt-12 pb-14 sm:pt-20 sm:pb-20 bg-[radial-gradient(ellipse_at_top_right,_#ccfbf1_0%,_#eff6ff_35%,_#f8fafc_70%)]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               {/* Left Hero Content */}

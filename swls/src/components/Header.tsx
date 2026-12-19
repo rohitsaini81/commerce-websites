@@ -44,7 +44,15 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
-        <div className="relative shrink-0">
+        <div
+          ref={themeRef}
+          className="relative shrink-0"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setThemeOpen(false);
+            }
+          }}
+        >
           <button ref={triggerRef} type="button" aria-label="SWLS DIAGNOSTIC — choose theme" aria-expanded={themeOpen} aria-controls="theme-options" onClick={() => setThemeOpen((open) => !open)} className="brand-logo-color font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer">
             SWLS DIAGNOSTIC
           </button>

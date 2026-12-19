@@ -69,6 +69,32 @@
   --site-card: #fff;
   --site-border: #dce6f2;
 }
+[data-theme="blue-logo"] {
+  --site-canvas: #f8f6fc;
+  --site-card: #fff;
+  --site-border: #e5def1;
+  --color-blue-50: #f7f3ff;
+  --color-blue-100: #efe8ff;
+  --color-blue-200: #d9ccff;
+  --color-blue-300: #c0aaff;
+  --color-blue-400: #9e7bee;
+  --color-blue-500: #7847d1;
+  --color-blue-600: #5123ae;
+  --color-blue-700: #330698;
+  --color-blue-800: #280578;
+  --color-blue-900: #1e055c;
+  --color-blue-950: #160342;
+  --color-teal-50: #f7f3ff;
+  --color-teal-100: #efe8ff;
+  --color-teal-200: #d9ccff;
+  --color-teal-300: #c0aaff;
+  --color-teal-400: #9e7bee;
+  --color-teal-500: #7847d1;
+  --color-teal-600: #5123ae;
+  --color-teal-700: #330698;
+  --color-teal-800: #280578;
+  --color-teal-900: #1e055c;
+}
 [data-theme="soft-dark"] {
   color-scheme: dark;
   --site-canvas: #263344;
@@ -78,18 +104,18 @@
   --color-blue-100: #405b7c;
   --color-blue-200: #557497;
 }
-[data-theme="unified"], [data-theme="soft-dark"] {
+[data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"] {
   background: var(--site-canvas);
 }
-:is([data-theme="unified"], [data-theme="soft-dark"]) :is(main, main section, footer) {
+:is([data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) :is(main, main section, footer) {
   background: var(--site-canvas);
 }
-:is([data-theme="unified"], [data-theme="soft-dark"]) main section {
+:is([data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) main section {
   border-top-color: transparent;
   border-bottom-color: transparent;
 }
-:is([data-theme="unified"], [data-theme="soft-dark"]) header,
-:is([data-theme="unified"], [data-theme="soft-dark"]) main :is(article, .metric-card, .rounded-xl.border, .border.rounded-xl) {
+:is([data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) header,
+:is([data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) main :is(article, .metric-card, .rounded-xl.border, .border.rounded-xl) {
   background-color: var(--site-card);
   border-color: var(--site-border);
 }
@@ -112,6 +138,17 @@
   padding: 0.75rem;
 }
 [data-theme="soft-dark"] ::selection { background: #557cab; color: #fff; }
+
+[data-theme="blue-logo"] .brand-logo-color { color: #330698; }
+[data-theme="blue-logo"] .brand-logo-button { background-color: #330698; }
+[data-theme="blue-logo"] .brand-logo-button:hover { background-color: #280578; }
+[data-theme="blue-logo"] .brand-logo-button:active { background-color: #1e055c; }
+[data-theme="blue-logo"] #main-content > .brand-theme-hero {
+  background-image: radial-gradient(ellipse at top right, #e9ddff 0%, #f2edfc 38%, #f8f6fc 74%);
+}
+[data-theme="blue-logo"] .brand-theme-indicator[aria-pressed="true"] {
+  box-shadow: inset 3px 0 0 #330698;
+}
 
 /* Unified Blue accent colors. */
 [data-theme="unified"] {

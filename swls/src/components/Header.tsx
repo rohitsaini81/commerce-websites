@@ -3,8 +3,8 @@ import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   onBookClick: () => void;
-  theme: 'original' | 'unified' | 'soft-dark';
-  onThemeChange: (theme: 'original' | 'unified' | 'soft-dark') => void;
+  theme: 'original' | 'unified' | 'soft-dark' | 'blue-logo';
+  onThemeChange: (theme: 'original' | 'unified' | 'soft-dark' | 'blue-logo') => void;
 }
 
 const NAV_LINKS = [
@@ -44,12 +44,16 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
-        <div className="relative shrink-0">
-          <span className="font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap">
-            SWLS DIAGNOSTIC
-          </span>
-          {/* Theme selector is temporarily disabled; the original UI is kept here for easy restoration.
-          <button ref={triggerRef} type="button" aria-label="SWLS DIAGNOSTIC — choose theme" aria-expanded={themeOpen} aria-controls="theme-options" onClick={() => setThemeOpen((open) => !open)} className="font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer">
+        <div
+          ref={themeRef}
+          className="relative shrink-0"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setThemeOpen(false);
+            }
+          }}
+        >
+          <button ref={triggerRef} type="button" aria-label="SWLS DIAGNOSTIC — choose theme" aria-expanded={themeOpen} aria-controls="theme-options" onClick={() => setThemeOpen((open) => !open)} className="brand-logo-color font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer">
             SWLS DIAGNOSTIC
           </button>
           {themeOpen && (
@@ -59,6 +63,7 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
                 { value: 'unified', label: 'Unified Blue', detail: 'Default' },
                 { value: 'soft-dark', label: 'Soft Dark', detail: 'Muted slate & blue' },
                 { value: 'original', label: 'Original', detail: 'Classic website' },
+                { value: 'blue-logo', label: 'Blue Logo', detail: 'Logo purple accents' },
               ] as const).map((option) => (
                 <button key={option.value} type="button" aria-pressed={theme === option.value} onClick={() => {
                   onThemeChange(option.value); setThemeOpen(false); triggerRef.current?.focus();
@@ -69,7 +74,6 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
               ))}
             </div>
           )}
-          */}
         </div>
 
         {/* Zone 2: 5 clean single-line text links */}
@@ -93,7 +97,7 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
           <button
             type="button"
             onClick={onBookClick}
-            className="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 active:bg-blue-900 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            className="brand-logo-button px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 active:bg-blue-900 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
           >
             Book Home Pickup
           </button>
@@ -126,7 +130,7 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
           <button
             type="button"
             onClick={handleMobileAction}
-            className="w-full mt-2 py-2.5 px-4 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg text-center cursor-pointer"
+            className="brand-logo-button w-full mt-2 py-2.5 px-4 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg text-center cursor-pointer"
           >
             Book Home Pickup
           </button>

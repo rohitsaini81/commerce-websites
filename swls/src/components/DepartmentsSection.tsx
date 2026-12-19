@@ -42,7 +42,7 @@ export function DepartmentsSection({ onBookDepartment }: DepartmentsSectionProps
                   type="button"
                   onClick={() => setSelectedId(dept.id)}
                   aria-pressed={isSelected}
-                  className={`w-full text-left px-6 py-5 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-700 ${
+                  className={`brand-theme-indicator w-full text-left px-6 py-5 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-700 ${
                     isSelected
                       ? 'bg-blue-50 text-slate-950 shadow-[inset_3px_0_0_#1d4ed8]'
                       : 'bg-slate-50/60 hover:bg-white text-slate-700'

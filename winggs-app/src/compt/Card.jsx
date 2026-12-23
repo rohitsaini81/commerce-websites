@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import './css/Card.css'
 import { Ask, CpuIcon, Gear, Laptop, Mobile, Wifi } from './Images'
 function Card() {
@@ -125,7 +125,6 @@ const data =[
 ]
 
 function ACard(props) {
-    console.log(props.title)
     return (
         <article>
             <div className="article-wrapper">
@@ -145,6 +144,12 @@ function ACard(props) {
             </div>
         </article>
     )
+}
+
+ACard.propTypes = {
+    image: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    about: PropTypes.string.isRequired,
 }
 
 

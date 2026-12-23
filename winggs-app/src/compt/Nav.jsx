@@ -1,4 +1,3 @@
-import React from 'react'
 import './css/Nav.css'
 import LOGO from './Images'
 export default function Nav() {

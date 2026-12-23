@@ -1,4 +1,3 @@
-import React from 'react'
 import { HOME1, HOME2 } from './Images'
 import "./css/Home.css"
 

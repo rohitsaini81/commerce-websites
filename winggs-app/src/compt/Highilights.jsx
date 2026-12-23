@@ -1,4 +1,3 @@
-import React from 'react'
 import { Highlight,Highlightimage2 } from './Images'
 import "./css/Highilights.css"
 export default function Highilights() {

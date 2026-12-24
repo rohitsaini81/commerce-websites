@@ -129,67 +129,32 @@ export function SyntrexApp() {
       />
 
       <main id="main-content" className="flex-1">
-        {/* Full-width yellow logo showcase strip for Syntrex Yellow theme */}
-        {isYellowBandTheme ? (
-          <div className="syntrex-logo-band">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <a
-                href="#top"
-                aria-label="SYNTREX DIAGNOSTICS home"
-                className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#031d54]"
-              >
-                <img
-                  src={BRAND_LOGO}
-                  alt="SYNTREX DIAGNOSTICS"
-                  className="w-56 sm:w-72 md:w-80 h-auto max-h-28 object-contain object-left"
-                />
-              </a>
-              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-[#031d54]">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-[#031d54]/20 px-3.5 py-2 shadow-xs">
-                  <span
-                    className="h-2 w-2 rounded-full bg-[#e60905] motion-safe:animate-pulse"
-                    aria-hidden="true"
-                  />
-                  24×7 Automated Pathology Lab
-                </span>
-                <a
-                  href="tel:+919812227667"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#031d54] text-white px-4 py-2 font-mono tabular-nums hover:bg-[#b90a01] transition-colors"
-                >
-                  <PhoneCall className="w-3.5 h-3.5" />
-                  +91 9812227667
-                </a>
-              </div>
-            </div>
-          </div>
-        ) : null}
-
         {/* Hero Section */}
-        <section
-          className={`brand-theme-hero relative overflow-hidden ${
-            isYellowBandTheme
-              ? 'pt-10 pb-14 sm:pt-14 sm:pb-20'
-              : 'pt-12 pb-14 sm:pt-20 sm:pb-20'
-          } bg-[radial-gradient(ellipse_at_top_right,_#ccfbf1_0%,_#eff6ff_35%,_#f8fafc_70%)]`}
-        >
+        <section className="brand-theme-hero relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20 bg-[radial-gradient(ellipse_at_top_right,_#ccfbf1_0%,_#eff6ff_35%,_#f8fafc_70%)]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               {/* Left Hero Content */}
               <div className="animate-enter lg:col-span-6 flex flex-col justify-between py-2">
                 <div>
-                  {!isYellowBandTheme ? (
-                    <a
-                      href="#top"
-                      aria-label="SYNTREX DIAGNOSTICS home"
-                      className="inline-flex mb-5 sm:mb-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
-                    >
-                      <img
-                        src={BRAND_LOGO}
-                        alt="SYNTREX DIAGNOSTICS"
-                        className="w-64 sm:w-80 lg:w-[23rem] h-auto max-h-36 object-contain object-left"
-                      />
-                    </a>
-                  ) : null}
+                  <a
+                    href="#top"
+                    aria-label="SYNTREX DIAGNOSTICS home"
+                    className={
+                      isYellowBandTheme
+                        ? 'syntrex-logo-blob mb-6 sm:mb-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#031d54]'
+                        : 'inline-flex mb-5 sm:mb-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700'
+                    }
+                  >
+                    <img
+                      src={BRAND_LOGO}
+                      alt="SYNTREX DIAGNOSTICS"
+                      className={
+                        isYellowBandTheme
+                          ? undefined
+                          : 'w-64 sm:w-80 lg:w-[23rem] h-auto max-h-36 object-contain object-left'
+                      }
+                    />
+                  </a>
                   <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-2 text-[10px] sm:text-xs font-semibold tracking-wide text-teal-800 mb-6">
                     <span
                       className="hero-badge-dot h-2 w-2 rounded-full bg-teal-500 motion-safe:animate-pulse"
@@ -357,57 +322,24 @@ export function SyntrexApp() {
 
       {/* Quiet Footer */}
       <footer className="bg-slate-100 text-slate-700 border-t border-slate-200">
-        {isYellowBandTheme ? (
-          <div className="syntrex-footer-logo-band">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="syntrex-footer-body max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-200">
+            <div className="md:col-span-5 space-y-3">
               <a
                 href="#top"
                 aria-label="SYNTREX DIAGNOSTICS home"
-                className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#031d54]"
+                className={
+                  isYellowBandTheme
+                    ? 'syntrex-logo-blob syntrex-logo-blob--footer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fef104]'
+                    : 'inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700'
+                }
               >
                 <img
                   src={BRAND_LOGO}
                   alt="SYNTREX DIAGNOSTICS"
-                  className="w-56 sm:w-64 h-auto object-contain"
+                  className={isYellowBandTheme ? undefined : 'w-60 sm:w-64 h-auto object-contain'}
                 />
               </a>
-              <div className="flex flex-wrap items-center gap-4">
-                <p className="text-sm font-semibold text-[#031d54]">
-                  Home sample collection · 8:00 AM – 8:00 PM
-                </p>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('booking')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#031d54] hover:bg-[#b90a01] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  Book Home Pickup
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        ) : null}
-
-        <div className="syntrex-footer-body max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-200">
-            <div className="md:col-span-5 space-y-3">
-              {!isYellowBandTheme ? (
-                <a
-                  href="#top"
-                  aria-label="SYNTREX DIAGNOSTICS home"
-                  className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
-                >
-                  <img
-                    src={BRAND_LOGO}
-                    alt="SYNTREX DIAGNOSTICS"
-                    className="w-60 sm:w-64 h-auto object-contain"
-                  />
-                </a>
-              ) : (
-                <p className="font-display text-lg font-bold tracking-wide text-blue-950">
-                  SYNTREX DIAGNOSTICS
-                </p>
-              )}
               <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
                 Automated 24×7 diagnostic and clinical pathology laboratory serving patients
                 and physicians across Chandigarh, Gwalior, and Delhi.

@@ -421,22 +421,120 @@
 }
 
 /* =========================================================================
-   SYNTREX YELLOW THEME: Refined 60-30-10 Brand Hierarchy
+   SYNTREX YELLOW THEME: Refined 60-30-10 Brand Hierarchy + Organic Logo Blobs
    - 60% Crisp clinical white & cool-slate surfaces (navbar, hero body, sections)
    - 30% Deep Syntrex Navy (#031D54 / #052057) for authority (CTAs, journey, footer)
-   - 10% Full-width Solar Yellow (#FEF104) dedicated logo bands + Crimson (#E60905) accents
+   - 10% Morphing Solar Yellow (#FEF104) logo blobs + Crimson (#E60905) accents
    ========================================================================= */
-.syntrex-logo-band {
-  width: 100%;
-  background: linear-gradient(108deg, #fef104 0%, #fff026 52%, #f8e300 100%);
-  border-bottom: 3px solid #031d54;
+[data-theme="syntrex-yellow"] header button[aria-controls="theme-options"] {
+  background: linear-gradient(135deg, #fef104 0%, #ffe81a 100%);
+  color: #031d54;
+  border: 1.5px solid #031d5430;
+  border-radius: 16px 4px 16px 4px;
+  padding: 0.45rem 1.05rem;
+  box-shadow: 3px 3px 0 #031d54;
+  transition: border-radius 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.syntrex-footer-logo-band {
-  width: 100%;
-  background: linear-gradient(108deg, #fef104 0%, #fff026 52%, #f8e300 100%);
-  border-top: 3px solid #031d54;
-  border-bottom: 1px solid #031d542e;
+[data-theme="syntrex-yellow"] header button[aria-controls="theme-options"]:hover {
+  border-radius: 4px 16px 4px 16px;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #e60905;
+}
+
+.syntrex-logo-blob {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1.5rem 2.25rem;
+  background: transparent;
+  overflow: visible;
+  transition: transform 0.3s ease;
+}
+
+/* Layer 1 (bottom): offset navy-to-crimson backplate */
+.syntrex-logo-blob::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(9px, 9px);
+  background: linear-gradient(135deg, #031d54 0%, #052057 65%, #e60905 100%);
+  border-radius: 40px 10px 40px 10px;
+  z-index: -1;
+  pointer-events: none;
+  transition: border-radius 0.4s ease, transform 0.3s ease;
+}
+
+/* Layer 2 (middle): pure solar yellow card sitting strictly ABOVE the backplate */
+.syntrex-logo-blob::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fef104 0%, #ffe81a 60%, #f7d400 100%);
+  border: 2px solid #031d54;
+  border-radius: 40px 10px 40px 10px;
+  box-shadow: inset 0 2px 0 #ffffff99;
+  z-index: 0;
+  pointer-events: none;
+  transition: border-radius 0.4s ease;
+}
+
+.syntrex-logo-blob:hover {
+  transform: translate(-3px, -3px);
+}
+
+.syntrex-logo-blob:hover::before {
+  border-radius: 10px 40px 10px 40px;
+  transform: translate(12px, 12px);
+}
+
+.syntrex-logo-blob:hover::after {
+  border-radius: 10px 40px 10px 40px;
+}
+
+/* Layer 3 (top): crisp transparent logo image */
+.syntrex-logo-blob img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.syntrex-logo-blob--footer {
+  padding: 1.25rem 1.75rem;
+}
+
+.syntrex-logo-blob--footer::before {
+  background: linear-gradient(135deg, #e60905 0%, #b90a01 100%);
+  border-radius: 32px 8px 32px 8px;
+  transform: translate(7px, 7px);
+}
+
+.syntrex-logo-blob--footer::after {
+  border-radius: 32px 8px 32px 8px;
+  border-color: #fef104;
+}
+
+.syntrex-logo-blob--footer:hover::before {
+  border-radius: 8px 32px 8px 32px;
+  transform: translate(10px, 10px);
+}
+
+.syntrex-logo-blob--footer:hover::after {
+  border-radius: 8px 32px 8px 32px;
+}
+
+.syntrex-logo-blob--footer img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
 }
 
 [data-theme="syntrex-yellow"] #main-content>.brand-theme-hero {
@@ -454,6 +552,7 @@
 
 [data-theme="syntrex-yellow"] footer {
   background-color: #031d54;
+  border-top: 4px solid #fef104;
   color: #f8fafc;
 }
 
@@ -471,13 +570,6 @@
 
 [data-theme="syntrex-yellow"] footer .syntrex-footer-body a:hover {
   color: #fef104;
-}
-
-[data-theme="syntrex-yellow"] footer .syntrex-footer-logo-band img[alt="SYNTREX DIAGNOSTICS"] {
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
 }
 
 /* Soft Dark theme overrides */

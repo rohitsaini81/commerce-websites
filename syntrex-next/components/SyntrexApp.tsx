@@ -39,28 +39,29 @@ const PROOF_METRICS = [
 ];
 
 export function SyntrexApp() {
-  const [theme, setTheme] = useState<SiteTheme>('syntrex');
+  const [theme, setTheme] = useState<SiteTheme>('syntrex-yellow');
 
   useEffect(() => {
     try {
-      const syntrexDefaultApplied = localStorage.getItem(
-        'syntrex-brand-default-applied'
+      const yellowDefaultApplied = localStorage.getItem(
+        'syntrex-yellow-default-applied'
       );
-      if (syntrexDefaultApplied !== 'true') {
-        localStorage.setItem('syntrex-theme', 'syntrex');
-        localStorage.setItem('syntrex-brand-default-applied', 'true');
+      if (yellowDefaultApplied !== 'true') {
+        localStorage.setItem('syntrex-theme', 'syntrex-yellow');
+        localStorage.setItem('syntrex-yellow-default-applied', 'true');
         return;
       }
 
       const saved = localStorage.getItem('syntrex-theme');
       if (
+        saved === 'syntrex-yellow' ||
         saved === 'syntrex' ||
         saved === 'original' ||
         saved === 'unified' ||
         saved === 'soft-dark' ||
         saved === 'blue-logo'
       ) {
-        if (saved !== 'syntrex') {
+        if (saved !== 'syntrex-yellow') {
           window.requestAnimationFrame(() => setTheme(saved));
         }
       }
@@ -107,6 +108,8 @@ export function SyntrexApp() {
     scrollToSection('booking');
   };
 
+  const isYellowBandTheme = theme === 'syntrex-yellow';
+
   return (
     <div
       data-theme={theme}
@@ -127,7 +130,7 @@ export function SyntrexApp() {
 
       <main id="main-content" className="flex-1">
         {/* Hero Section */}
-        <section className="brand-theme-hero relative overflow-hidden pt-12 pb-14 sm:pt-20 sm:pb-20 bg-[radial-gradient(ellipse_at_top_right,_#ccfbf1_0%,_#eff6ff_35%,_#f8fafc_70%)]">
+        <section className="brand-theme-hero relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20 bg-[radial-gradient(ellipse_at_top_right,_#ccfbf1_0%,_#eff6ff_35%,_#f8fafc_70%)]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               {/* Left Hero Content */}
@@ -136,12 +139,20 @@ export function SyntrexApp() {
                   <a
                     href="#top"
                     aria-label="SYNTREX DIAGNOSTICS home"
-                    className="inline-flex mb-5 sm:mb-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+                    className={
+                      isYellowBandTheme
+                        ? 'syntrex-logo-blob mb-6 sm:mb-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#031d54]'
+                        : 'inline-flex mb-5 sm:mb-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700'
+                    }
                   >
                     <img
                       src={BRAND_LOGO}
                       alt="SYNTREX DIAGNOSTICS"
-                      className="w-64 sm:w-80 lg:w-[23rem] h-auto max-h-36 object-contain object-left"
+                      className={
+                        isYellowBandTheme
+                          ? undefined
+                          : 'w-64 sm:w-80 lg:w-[23rem] h-auto max-h-36 object-contain object-left'
+                      }
                     />
                   </a>
                   <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-2 text-[10px] sm:text-xs font-semibold tracking-wide text-teal-800 mb-6">
@@ -311,18 +322,22 @@ export function SyntrexApp() {
 
       {/* Quiet Footer */}
       <footer className="bg-slate-100 text-slate-700 border-t border-slate-200">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
+        <div className="syntrex-footer-body max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-200">
             <div className="md:col-span-5 space-y-3">
               <a
                 href="#top"
                 aria-label="SYNTREX DIAGNOSTICS home"
-                className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+                className={
+                  isYellowBandTheme
+                    ? 'syntrex-logo-blob syntrex-logo-blob--footer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fef104]'
+                    : 'inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700'
+                }
               >
                 <img
                   src={BRAND_LOGO}
                   alt="SYNTREX DIAGNOSTICS"
-                  className="w-60 sm:w-64 h-auto object-contain"
+                  className={isYellowBandTheme ? undefined : 'w-60 sm:w-64 h-auto object-contain'}
                 />
               </a>
               <p className="text-sm text-slate-600 leading-relaxed max-w-sm">

@@ -141,7 +141,8 @@
    - DNA Helix Red:    #E60905 / #B90A01
    - Solar Yellow:     #FEF104 (subtle warm glow, selection & brand bar)
    ========================================================================= */
-[data-theme="syntrex"] {
+[data-theme="syntrex"],
+[data-theme="syntrex-yellow"] {
   --site-canvas: #f7f8fc;
   --site-card: #ffffff;
   --site-border: #dce2ef;
@@ -183,7 +184,7 @@
 }
 
 /* Keep muted text and placeholders dark and readable on all light themes */
-:is([data-theme="syntrex"], [data-theme="unified"], [data-theme="original"], [data-theme="blue-logo"]) :is(input, textarea)::placeholder {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"], [data-theme="unified"], [data-theme="original"], [data-theme="blue-logo"]) :is(input, textarea)::placeholder {
   color: #475569;
   opacity: 1;
 }
@@ -245,13 +246,14 @@
 }
 
 [data-theme="syntrex"],
+[data-theme="syntrex-yellow"],
 [data-theme="unified"],
 [data-theme="soft-dark"],
 [data-theme="blue-logo"] {
   background: var(--site-canvas);
 }
 
-:is([data-theme="syntrex"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) :is(main, main section) {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) :is(main, main section) {
   background: var(--site-canvas);
 }
 
@@ -259,23 +261,23 @@
   background: var(--site-canvas);
 }
 
-:is([data-theme="syntrex"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) main section {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) main section {
   border-top-color: transparent;
   border-bottom-color: transparent;
 }
 
-:is([data-theme="syntrex"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) header,
-:is([data-theme="syntrex"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) main :is(article, .metric-card, .rounded-xl.border, .border.rounded-xl) {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) header,
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"], [data-theme="unified"], [data-theme="soft-dark"], [data-theme="blue-logo"]) main :is(article, .metric-card, .rounded-xl.border, .border.rounded-xl) {
   background-color: var(--site-card);
   border-color: var(--site-border);
 }
 
-/* Syntrex Brand Theme redesign touches */
-[data-theme="syntrex"] header {
+/* Syntrex Brand Theme redesign touches (shared with Syntrex Yellow) */
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) header {
   border-bottom-color: #dce2ef;
 }
 
-[data-theme="syntrex"] header::before {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) header::before {
   content: "";
   display: block;
   height: 4px;
@@ -289,24 +291,24 @@
       #fef104 100%);
 }
 
-[data-theme="syntrex"] .brand-logo-color {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .brand-logo-color {
   color: #031d54;
 }
 
-[data-theme="syntrex"] .brand-logo-sub {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .brand-logo-sub {
   color: #b90a01;
 }
 
-[data-theme="syntrex"] .brand-logo-button {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .brand-logo-button {
   background-color: #052057;
   box-shadow: 0 2px 10px #031d541f;
 }
 
-[data-theme="syntrex"] .brand-logo-button:hover {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .brand-logo-button:hover {
   background-color: #b90a01;
 }
 
-[data-theme="syntrex"] .brand-logo-button:active {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .brand-logo-button:active {
   background-color: #980902;
 }
 
@@ -323,18 +325,18 @@
   color: #031d54;
 }
 
-[data-theme="syntrex"] .hero-badge-dot {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .hero-badge-dot {
   background-color: #e60905;
 }
 
-[data-theme="syntrex"] .metric-card {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .metric-card {
   position: relative;
   overflow: hidden;
   border-color: #dce2ef;
   box-shadow: 0 6px 24px #031d540d;
 }
 
-[data-theme="syntrex"] .metric-card::before {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .metric-card::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -343,43 +345,43 @@
   opacity: 0.9;
 }
 
-[data-theme="syntrex"] .metric-card:hover {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .metric-card:hover {
   border-color: #b8cae9;
   box-shadow: 0 14px 34px #031d541a;
 }
 
-[data-theme="syntrex"] .brand-theme-indicator[aria-pressed="true"] {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) .brand-theme-indicator[aria-pressed="true"] {
   box-shadow: inset 4px 0 0 #e60905;
   background-color: #f0f4fa;
 }
 
-[data-theme="syntrex"] main :is(button, a).bg-slate-900 {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) main :is(button, a).bg-slate-900 {
   background-color: #052057;
 }
 
-[data-theme="syntrex"] main :is(button, a).bg-slate-900:hover {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) main :is(button, a).bg-slate-900:hover {
   background-color: #b90a01;
 }
 
-[data-theme="syntrex"] #main-content>section[aria-labelledby="journey-heading"] {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) #main-content>section[aria-labelledby="journey-heading"] {
   background: #031d54;
   color: #f8fafc;
 }
 
-[data-theme="syntrex"] #main-content>section[aria-labelledby="journey-heading"] h2,
-[data-theme="syntrex"] #main-content>section[aria-labelledby="journey-heading"] h3 {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) #main-content>section[aria-labelledby="journey-heading"] h2,
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) #main-content>section[aria-labelledby="journey-heading"] h3 {
   color: #ffffff;
 }
 
-[data-theme="syntrex"] #main-content>section[aria-labelledby="journey-heading"] p {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) #main-content>section[aria-labelledby="journey-heading"] p {
   color: #f1f5f9;
 }
 
-[data-theme="syntrex"] #main-content>section[aria-labelledby="journey-heading"] .journey-eyebrow {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) #main-content>section[aria-labelledby="journey-heading"] .journey-eyebrow {
   color: #fef104;
 }
 
-[data-theme="syntrex"] #main-content>section[aria-labelledby="journey-heading"] .journey-step-badge {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) #main-content>section[aria-labelledby="journey-heading"] .journey-step-badge {
   background-color: #e60905;
   color: #ffffff;
 }
@@ -413,9 +415,161 @@
   box-shadow: 0 8px 24px #0000002e;
 }
 
-[data-theme="syntrex"] ::selection {
+:is([data-theme="syntrex"], [data-theme="syntrex-yellow"]) ::selection {
   background: #fef104;
   color: #031d54;
+}
+
+/* =========================================================================
+   SYNTREX YELLOW THEME: Refined 60-30-10 Brand Hierarchy + Organic Logo Blobs
+   - 60% Crisp clinical white & cool-slate surfaces (navbar, hero body, sections)
+   - 30% Deep Syntrex Navy (#031D54 / #052057) for authority (CTAs, journey, footer)
+   - 10% Morphing Solar Yellow (#FEF104) logo blobs + Crimson (#E60905) accents
+   ========================================================================= */
+[data-theme="syntrex-yellow"] header button[aria-controls="theme-options"] {
+  background: linear-gradient(135deg, #fef104 0%, #ffe81a 100%);
+  color: #031d54;
+  border: 1.5px solid #031d5430;
+  border-radius: 16px 4px 16px 4px;
+  padding: 0.45rem 1.05rem;
+  box-shadow: 3px 3px 0 #031d54;
+  transition: border-radius 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+[data-theme="syntrex-yellow"] header button[aria-controls="theme-options"]:hover {
+  border-radius: 4px 16px 4px 16px;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #e60905;
+}
+
+.syntrex-logo-blob {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1.5rem 2.25rem;
+  background: transparent;
+  overflow: visible;
+  transition: transform 0.3s ease;
+}
+
+/* Layer 1 (bottom): offset navy-to-crimson backplate */
+.syntrex-logo-blob::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(9px, 9px);
+  background: linear-gradient(135deg, #031d54 0%, #052057 65%, #e60905 100%);
+  border-radius: 40px 10px 40px 10px;
+  z-index: -1;
+  pointer-events: none;
+  transition: border-radius 0.4s ease, transform 0.3s ease;
+}
+
+/* Layer 2 (middle): pure solar yellow card sitting strictly ABOVE the backplate */
+.syntrex-logo-blob::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fef104 0%, #ffe81a 60%, #f7d400 100%);
+  border: 2px solid #031d54;
+  border-radius: 40px 10px 40px 10px;
+  box-shadow: inset 0 2px 0 #ffffff99;
+  z-index: 0;
+  pointer-events: none;
+  transition: border-radius 0.4s ease;
+}
+
+.syntrex-logo-blob:hover {
+  transform: translate(-3px, -3px);
+}
+
+.syntrex-logo-blob:hover::before {
+  border-radius: 10px 40px 10px 40px;
+  transform: translate(12px, 12px);
+}
+
+.syntrex-logo-blob:hover::after {
+  border-radius: 10px 40px 10px 40px;
+}
+
+/* Layer 3 (top): crisp transparent logo image */
+.syntrex-logo-blob img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.syntrex-logo-blob--footer {
+  padding: 1.25rem 1.75rem;
+}
+
+.syntrex-logo-blob--footer::before {
+  background: linear-gradient(135deg, #e60905 0%, #b90a01 100%);
+  border-radius: 32px 8px 32px 8px;
+  transform: translate(7px, 7px);
+}
+
+.syntrex-logo-blob--footer::after {
+  border-radius: 32px 8px 32px 8px;
+  border-color: #fef104;
+}
+
+.syntrex-logo-blob--footer:hover::before {
+  border-radius: 8px 32px 8px 32px;
+  transform: translate(10px, 10px);
+}
+
+.syntrex-logo-blob--footer:hover::after {
+  border-radius: 8px 32px 8px 32px;
+}
+
+.syntrex-logo-blob--footer img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+}
+
+[data-theme="syntrex-yellow"] #main-content>.brand-theme-hero {
+  background-image:
+    radial-gradient(ellipse at top right, #fef10424 0%, #fef9c31a 28%, transparent 58%),
+    radial-gradient(ellipse at bottom left, #0520570a 0%, transparent 48%),
+    linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%);
+}
+
+[data-theme="syntrex-yellow"] .hero-badge {
+  background-color: #fffde6;
+  border-color: #e2d100;
+  color: #031d54;
+}
+
+[data-theme="syntrex-yellow"] footer {
+  background-color: #031d54;
+  border-top: 4px solid #fef104;
+  color: #f8fafc;
+}
+
+[data-theme="syntrex-yellow"] footer .syntrex-footer-body :is(.text-slate-700, .text-slate-600, .text-slate-500, p, li, a) {
+  color: #f8fafc;
+}
+
+[data-theme="syntrex-yellow"] footer .syntrex-footer-body .text-blue-950 {
+  color: #fef104;
+}
+
+[data-theme="syntrex-yellow"] footer .syntrex-footer-body .border-slate-200 {
+  border-color: #1f3a6e;
+}
+
+[data-theme="syntrex-yellow"] footer .syntrex-footer-body a:hover {
+  color: #fef104;
 }
 
 /* Soft Dark theme overrides */

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from './Icons';
 
-export type SiteTheme = 'syntrex' | 'original' | 'unified' | 'soft-dark' | 'blue-logo';
+export type SiteTheme = 'syntrex-yellow' | 'syntrex' | 'original' | 'unified' | 'soft-dark' | 'blue-logo';
 
 interface HeaderProps {
   onBookClick: () => void;
@@ -83,7 +83,8 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
               <p className="px-3 py-2 text-xs text-slate-500">Choose theme</p>
               {(
                 [
-                  { value: 'syntrex', label: 'Syntrex Brand', detail: 'Default · Navy, red & yellow' },
+                  { value: 'syntrex-yellow', label: 'Syntrex Yellow', detail: 'Default · Yellow logo blobs' },
+                  { value: 'syntrex', label: 'Syntrex Brand', detail: 'Navy, red & solar accents' },
                   { value: 'unified', label: 'Unified Blue', detail: 'Cool diagnostic blue' },
                   { value: 'soft-dark', label: 'Soft Dark', detail: 'Deep navy & solar accents' },
                   { value: 'original', label: 'Original', detail: 'Classic website' },

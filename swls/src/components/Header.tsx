@@ -53,7 +53,15 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
             }
           }}
         >
-          <button ref={triggerRef} type="button" aria-label="SWLS DIAGNOSTIC — choose theme" aria-expanded={themeOpen} aria-controls="theme-options" onClick={() => setThemeOpen((open) => !open)} className="brand-logo-color font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer">
+          <button
+            ref={triggerRef}
+            type="button"
+            aria-label="SWLS DIAGNOSTIC — choose theme"
+            aria-expanded={themeOpen}
+            aria-controls="theme-options"
+            // onClick={() => setThemeOpen((open) => !open)}
+            className="brand-logo-color font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer"
+          >
             SWLS DIAGNOSTIC
           </button>
           {themeOpen && (

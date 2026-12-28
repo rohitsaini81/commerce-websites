@@ -39,16 +39,16 @@ const PROOF_METRICS = [
 ];
 
 export function SyntrexApp() {
-  const [theme, setTheme] = useState<SiteTheme>('syntrex-yellow');
+  const [theme, setTheme] = useState<SiteTheme>('syntrex');
 
   useEffect(() => {
     try {
-      const yellowDefaultApplied = localStorage.getItem(
-        'syntrex-yellow-default-applied'
+      const brandDefaultApplied = localStorage.getItem(
+        'syntrex-brand-default-v2-applied'
       );
-      if (yellowDefaultApplied !== 'true') {
-        localStorage.setItem('syntrex-theme', 'syntrex-yellow');
-        localStorage.setItem('syntrex-yellow-default-applied', 'true');
+      if (brandDefaultApplied !== 'true') {
+        localStorage.setItem('syntrex-theme', 'syntrex');
+        localStorage.setItem('syntrex-brand-default-v2-applied', 'true');
         return;
       }
 
@@ -61,7 +61,7 @@ export function SyntrexApp() {
         saved === 'soft-dark' ||
         saved === 'blue-logo'
       ) {
-        if (saved !== 'syntrex-yellow') {
+        if (saved !== 'syntrex') {
           window.requestAnimationFrame(() => setTheme(saved));
         }
       }

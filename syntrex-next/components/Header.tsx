@@ -68,7 +68,7 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
             aria-label="SYNTREX DIAGNOSTICS — choose theme"
             aria-expanded={themeOpen}
             aria-controls="theme-options"
-            onClick={() => setThemeOpen((open) => !open)}
+            // onClick={() => setThemeOpen((open) => !open)}
             className="brand-logo-color font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer"
           >
             SYNTREX <span className="brand-logo-sub">DIAGNOSTICS</span>
@@ -83,8 +83,8 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
               <p className="px-3 py-2 text-xs text-slate-500">Choose theme</p>
               {(
                 [
-                  { value: 'syntrex-yellow', label: 'Syntrex Yellow', detail: 'Default · Yellow logo blobs' },
-                  { value: 'syntrex', label: 'Syntrex Brand', detail: 'Navy, red & solar accents' },
+                  { value: 'syntrex-yellow', label: 'Syntrex Yellow', detail: 'Yellow logo blobs' },
+                  { value: 'syntrex', label: 'Syntrex Brand', detail: 'Default · Navy, red & solar accents' },
                   { value: 'unified', label: 'Unified Blue', detail: 'Cool diagnostic blue' },
                   { value: 'soft-dark', label: 'Soft Dark', detail: 'Deep navy & solar accents' },
                   { value: 'original', label: 'Original', detail: 'Classic website' },

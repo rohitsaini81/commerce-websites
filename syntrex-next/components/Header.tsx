@@ -68,7 +68,7 @@ export function Header({ onBookClick, theme, onThemeChange }: HeaderProps) {
             aria-label="SYNTREX DIAGNOSTICS — choose theme"
             aria-expanded={themeOpen}
             aria-controls="theme-options"
-            onClick={() => setThemeOpen((open) => !open)}
+            // onClick={() => setThemeOpen((open) => !open)}
             className="brand-logo-color font-display text-sm sm:text-lg font-extrabold tracking-wide text-blue-900 whitespace-nowrap cursor-pointer"
           >
             SYNTREX <span className="brand-logo-sub">DIAGNOSTICS</span>

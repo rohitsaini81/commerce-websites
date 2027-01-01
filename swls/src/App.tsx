@@ -7,6 +7,7 @@ import { DepartmentsSection } from './components/DepartmentsSection';
 import { PackagesSection } from './components/PackagesSection';
 import { BookingAndReportsSection } from './components/BookingAndReportsSection';
 import { QualityAndLocationsSection } from './components/QualityAndLocationsSection';
+import { NewYearGreeting } from './components/NewYearGreeting';
 import {
   HEALTH_PACKAGES,
   LAB_IMAGES,
@@ -83,6 +84,7 @@ export default function App() {
   return (
     <div data-theme={theme} id="top" className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4">Skip to content</a>
+      <NewYearGreeting />
       <Header onBookClick={() => scrollToSection('booking')} theme={theme} onThemeChange={changeTheme} />
 
       <main id="main-content" className="flex-1">

@@ -688,3 +688,133 @@
 [data-theme="unified"] main :is(button, a).bg-slate-900:hover {
   background-color: #1e40af;
 }
+
+/* New Year 2027 greeting effects */
+@keyframes ny-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ny-float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-2px) rotate(8deg);
+  }
+}
+
+@keyframes ny-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes ny-progress {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.ny-card-in {
+  animation: ny-card-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ny-float {
+  animation: ny-float 2.6s ease-in-out infinite;
+}
+
+.ny-progress-bar {
+  transform-origin: left center;
+  animation: ny-progress linear forwards;
+}
+
+.ny-greeting-card {
+  background: linear-gradient(135deg, #052057 0%, #e60905 48%, #fef104 100%);
+}
+
+.ny-greeting-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%);
+}
+
+.ny-title-gradient {
+  background: linear-gradient(90deg, #031d54, #e60905, #d97706, #031d54);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ny-shimmer 4.5s linear infinite;
+}
+
+[data-theme="unified"] .ny-greeting-card,
+[data-theme="original"] .ny-greeting-card {
+  background: linear-gradient(135deg, #1d4ed8 0%, #fbbf24 52%, #0d9488 100%);
+}
+
+[data-theme="unified"] .ny-title-gradient,
+[data-theme="original"] .ny-title-gradient {
+  background-image: linear-gradient(90deg, #1e3a8a, #d97706, #0f766e, #1e3a8a);
+}
+
+[data-theme="blue-logo"] .ny-greeting-card {
+  background: linear-gradient(135deg, #fbbf24 0%, #7847d1 50%, #2dd4bf 100%);
+}
+
+[data-theme="blue-logo"] .ny-title-gradient {
+  background-image: linear-gradient(90deg, #330698, #d97706, #7847d1, #330698);
+}
+
+[data-theme="soft-dark"] .ny-greeting-surface {
+  background: linear-gradient(180deg, #1f2f4d 0%, #162238 100%);
+}
+
+[data-theme="soft-dark"] .ny-title-gradient {
+  background-image: linear-gradient(90deg, #fef104, #fbbf24, #93c5fd, #fef104);
+}
+
+[data-theme="soft-dark"] .ny-year-accent {
+  color: #fef104;
+}
+
+[data-theme="soft-dark"] .ny-greeting-surface .bg-amber-50\/90 {
+  background-color: rgba(120, 53, 15, 0.45);
+  border-color: rgba(254, 241, 4, 0.45);
+  color: #fef08a;
+}
+
+[data-theme="soft-dark"] .ny-greeting-surface .bg-white\/80 {
+  background-color: rgba(31, 47, 77, 0.85);
+  border-color: #33486e;
+  color: #e2e8f0;
+}
+
+[data-theme="soft-dark"] .ny-greeting-surface img[alt="SYNTREX DIAGNOSTICS"] {
+  height: 2.75rem;
+  padding: 0.35rem 0.65rem;
+}
+
+[data-theme="soft-dark"] .ny-replay-pill {
+  border-color: rgba(254, 241, 4, 0.55);
+}
+
+[data-theme="soft-dark"] .ny-replay-btn:hover {
+  color: #fef104;
+}

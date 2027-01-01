@@ -8,6 +8,7 @@ import { DepartmentsSection } from './DepartmentsSection';
 import { PackagesSection } from './PackagesSection';
 import { BookingAndReportsSection } from './BookingAndReportsSection';
 import { QualityAndLocationsSection } from './QualityAndLocationsSection';
+import { NewYearGreeting } from './NewYearGreeting';
 import {
   BRAND_LOGO,
   HEALTH_PACKAGES,
@@ -122,6 +123,7 @@ export function SyntrexApp() {
       >
         Skip to content
       </a>
+      <NewYearGreeting />
       <Header
         onBookClick={() => scrollToSection('booking')}
         theme={theme}
